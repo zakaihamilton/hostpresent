@@ -5,10 +5,8 @@ import { LayoutControls } from "./LayoutControls";
 import { ProfileControls } from "./ProfileControls";
 import { ScreenShareControls } from "./ScreenShareControls";
 import styles from "./Toolbar.module.css";
-
-function btnClass(...classes) {
-  return [styles.btn, ...classes.filter(Boolean)].join(" ");
-}
+import type { DeviceSettingsProps } from "./ToolbarTypes";
+import { toolbarButtonClass } from "./toolbarButtonClass";
 
 export const Toolbar = memo(function Toolbar({
   isAudioMuted,
@@ -53,7 +51,7 @@ export const Toolbar = memo(function Toolbar({
   mediaPublishingEnabled = true,
   publishRequested = false,
   onRequestPublishing,
-}: {
+}: DeviceSettingsProps & {
   isAudioMuted?: any;
   isVideoMuted?: any;
   screenStream?: any;
@@ -68,18 +66,6 @@ export const Toolbar = memo(function Toolbar({
   onDisplayNameChange?: any;
   participantMode?: any;
   onParticipantModeChange?: any;
-  availableMicrophones?: any;
-  selectedMicrophone?: any;
-  onMicrophoneChange?: any;
-  isVoiceIsolationEnabled?: any;
-  isVoiceIsolationChanging?: any;
-  onVoiceIsolationChange?: any;
-  availableSpeakers?: any;
-  selectedSpeaker?: any;
-  onSpeakerChange?: any;
-  availableCameras?: any;
-  selectedCamera?: any;
-  onCameraChange?: any;
   onToggleAudio?: any;
   onToggleVideo?: any;
   onToggleScreenShare?: any;
@@ -140,7 +126,11 @@ export const Toolbar = memo(function Toolbar({
           {!isHost && onRequestPublishing && (
             <button
               type="button"
-              className={btnClass(styles.requestBtn)}
+              className={toolbarButtonClass(
+                "rounded",
+                styles.btn,
+                styles.requestBtn,
+              )}
               onClick={onRequestPublishing}
             >
               {mediaPublishingEnabled
@@ -153,7 +143,9 @@ export const Toolbar = memo(function Toolbar({
           <Tooltip text={audioButtonLabel}>
             <button
               type="button"
-              className={btnClass(
+              className={toolbarButtonClass(
+                "rounded",
+                styles.btn,
                 styles.mediaBtn,
                 isAudioMuted && styles.btnDanger,
               )}
@@ -168,7 +160,9 @@ export const Toolbar = memo(function Toolbar({
           <Tooltip text={videoButtonLabel}>
             <button
               type="button"
-              className={btnClass(
+              className={toolbarButtonClass(
+                "rounded",
+                styles.btn,
                 styles.mediaBtn,
                 isVideoMuted && styles.btnDanger,
               )}
@@ -193,7 +187,12 @@ export const Toolbar = memo(function Toolbar({
           <Tooltip text={isHost ? "End Meeting for Everyone" : "Leave Meeting"}>
             <button
               type="button"
-              className={btnClass(styles.btnDangerSolid, styles.exitBtn)}
+              className={toolbarButtonClass(
+                "rounded",
+                styles.btn,
+                styles.btnDangerSolid,
+                styles.exitBtn,
+              )}
               onClick={isHost ? onEndMeeting : onLeave}
               aria-label={isHost ? "End meeting" : "Leave meeting"}
             >

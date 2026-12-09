@@ -1,5 +1,6 @@
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import styles from "./ProfileControls.module.css";
+import type { DeviceSettingsProps } from "./ToolbarTypes";
 
 export function ProfileDeviceSettings({
   availableMicrophones,
@@ -18,19 +19,7 @@ export function ProfileDeviceSettings({
   micTestLevel,
   micTestStatus,
   handleTestMicrophone,
-}: {
-  availableMicrophones?: any;
-  selectedMicrophone?: any;
-  onMicrophoneChange?: any;
-  isVoiceIsolationEnabled?: any;
-  isVoiceIsolationChanging?: any;
-  onVoiceIsolationChange?: any;
-  availableSpeakers?: any;
-  selectedSpeaker?: any;
-  onSpeakerChange?: any;
-  availableCameras?: any;
-  selectedCamera?: any;
-  onCameraChange?: any;
+}: DeviceSettingsProps & {
   micTestState?: any;
   micTestLevel?: any;
   micTestStatus?: any;

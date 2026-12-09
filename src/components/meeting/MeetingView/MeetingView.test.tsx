@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MAX_PARTICIPANT_CONNECTIONS } from "@/lib/room/peerLimits";
 import { SIGNALING_MESSAGE } from "@/lib/signaling/messages";
+import { createRecordingStorageMock as mockCreateRecordingStorageMock } from "@/test/recordingStorageMock";
 import { MeetingView } from "./MeetingView";
 
 const mockDisconnect = jest.fn();
@@ -14,6 +15,12 @@ let latestHostControlsArgs = null;
 let latestRoomDataChannelArgs = null;
 let roomDataChannelSubscribers = [];
 let mockMeetingSeconds = 0;
+
+function renderHostMeeting(onBack) {
+  return render(
+    <MeetingView {...{ role: "host", token: "host-token", onBack }} />,
+  );
+}
 
 beforeAll(() => {
   Object.defineProperty(global.navigator, "mediaDevices", {
@@ -36,18 +43,9 @@ beforeAll(() => {
   });
 });
 
-jest.mock("@/components/meeting/Recording/recordingStorage", () => ({
-  beginRecordingSegment: jest.fn().mockResolvedValue(undefined),
-  clearSavedRecording: jest.fn().mockResolvedValue(undefined),
-  closeActiveRecordingSegment: jest.fn().mockResolvedValue(undefined),
-  createRecordingSession: jest.fn().mockResolvedValue(undefined),
-  flushRecordingWrites: jest.fn().mockResolvedValue(undefined),
-  getRecordingStorageEstimate: jest.fn().mockResolvedValue(null),
-  getRecordingStoragePreflight: jest.fn().mockResolvedValue({ allowed: true }),
-  loadSavedRecording: jest.fn().mockResolvedValue(null),
-  saveRecordingFragment: jest.fn().mockResolvedValue(undefined),
-  updateRecordingSession: jest.fn().mockResolvedValue(undefined),
-}));
+jest.mock("@/components/meeting/Recording/recordingStorage", () =>
+  mockCreateRecordingStorageMock(),
+);
 
 jest.mock("@/components/meeting/Header", () => ({
   Header: ({ onBack, backLabel = "Back" }) => (
@@ -112,20 +110,9 @@ jest.mock("@/components/ui/ConfirmDialog", () => ({
   ConfirmDialog: () => null,
 }));
 
-jest.mock("@/hooks/roomSession", () => ({
-  ROOM_SESSION_STATUS: {
-    IDLE: "idle",
-    LOADING: "loading",
-    WAITING: "waiting",
-    OPEN: "open",
-    ERROR: "error",
-  },
-  useRoomSession: () => ({
-    status: "open",
-    roomState: { roomId: "room-1", joinCode: "ABC123DEF" },
-    error: "",
-  }),
-}));
+jest.mock("@/hooks/roomSession", () =>
+  require("@/test/roomSessionMock").createRoomSessionMock(),
+);
 
 jest.mock("@/lib/webrtc/peerClient", () => ({
   getSignalingConfigHint: () => null,
@@ -240,9 +227,7 @@ describe("MeetingView", () => {
     mockConfirm.mockResolvedValue(true);
     const onBack = jest.fn();
 
-    render(
-      <MeetingView {...{ role: "host" }} token="host-token" onBack={onBack} />,
-    );
+    renderHostMeeting(onBack);
 
     await screen.findByTestId("primary-view");
 
@@ -262,9 +247,7 @@ describe("MeetingView", () => {
     mockConfirm.mockResolvedValue(false);
     const onBack = jest.fn();
 
-    render(
-      <MeetingView {...{ role: "host" }} token="host-token" onBack={onBack} />,
-    );
+    renderHostMeeting(onBack);
 
     await screen.findByTestId("primary-view");
     await latestToolbarProps.onEndMeeting();

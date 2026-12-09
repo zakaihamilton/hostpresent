@@ -6,6 +6,23 @@ import {
 } from "./messageAuth";
 import { ROOM_ROLE } from "./tokens";
 
+function expectParticipantMessageOwnership(message) {
+  expect(
+    canSendSignalingMessage({
+      isHost: false,
+      message,
+      localParticipantId: "guest-1",
+    }),
+  ).toBe(true);
+  expect(
+    canSendSignalingMessage({
+      isHost: false,
+      message,
+      localParticipantId: "guest-2",
+    }),
+  ).toBe(false);
+}
+
 describe("messageAuth", () => {
   it("allows only the host to send host mute commands", () => {
     const message = {
@@ -37,20 +54,7 @@ describe("messageAuth", () => {
       participantType: "video",
     };
 
-    expect(
-      canSendSignalingMessage({
-        isHost: false,
-        message,
-        localParticipantId: "guest-1",
-      }),
-    ).toBe(true);
-    expect(
-      canSendSignalingMessage({
-        isHost: false,
-        message,
-        localParticipantId: "guest-2",
-      }),
-    ).toBe(false);
+    expectParticipantMessageOwnership(message);
     expect(
       canSendSignalingMessage({
         isHost: true,
@@ -236,20 +240,7 @@ describe("messageAuth", () => {
       mode: "listening",
     };
 
-    expect(
-      canSendSignalingMessage({
-        isHost: false,
-        message,
-        localParticipantId: "guest-1",
-      }),
-    ).toBe(true);
-    expect(
-      canSendSignalingMessage({
-        isHost: false,
-        message,
-        localParticipantId: "guest-2",
-      }),
-    ).toBe(false);
+    expectParticipantMessageOwnership(message);
     expect(
       canReceiveSignalingMessage({
         isHost: true,

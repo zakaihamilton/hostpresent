@@ -6,6 +6,7 @@ import { RecordingDownloadBanner } from "@/components/meeting/Recording";
 import { VideoGallery } from "@/components/meeting/VideoGallery";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import responsiveStyles from "../../ResponsiveSidebar.module.css";
+import sidebarStyles from "../../SidebarFrame.module.css";
 import styles from "../MeetingView.module.css";
 import { SavedRecordingBanner } from "./SavedRecordingBanner";
 
@@ -103,11 +104,9 @@ export function MeetingWorkspace({
       </div>
 
       {isSidebarVisible && isChatVisible && !isMobile ? (
-        <div
-          className={`${styles.combinedSlot} ${responsiveStyles.mobileSlot}`}
-        >
+        <div className={`${sidebarStyles.slot} ${responsiveStyles.mobileSlot}`}>
           <aside
-            className={`${styles.combinedSidebar} ${responsiveStyles.mobilePanel}`}
+            className={`${sidebarStyles.panel} ${responsiveStyles.mobilePanel}`}
           >
             <div className={styles.combinedSection}>
               <ParticipantsSidebar

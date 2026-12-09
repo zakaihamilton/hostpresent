@@ -1,6 +1,9 @@
+import buttonStyles from "@/components/ui/IconButtonBase.module.css";
 import { MicOff, VideoOff, X } from "@/components/ui/Icons";
 import { Tooltip } from "@/components/ui/Tooltip";
 import responsiveStyles from "../ResponsiveSidebar.module.css";
+import sidebarStyles from "../SidebarFrame.module.css";
+import headerStyles from "../SidebarHeader.module.css";
 import styles from "./ParticipantsSidebar.module.css";
 
 interface ParticipantsHeaderProps {
@@ -27,7 +30,9 @@ export function ParticipantsHeader({
   onClose,
 }: ParticipantsHeaderProps) {
   return (
-    <div className={`${styles.header} ${responsiveStyles.mobileHeader}`}>
+    <div
+      className={`${headerStyles.header} ${styles.header} ${responsiveStyles.mobileHeader}`}
+    >
       <div className={styles.headerCopy}>
         <div className={styles.headerTitle}>
           <span>Participants</span>
@@ -51,7 +56,7 @@ export function ParticipantsHeader({
             <Tooltip text="Turn off all cameras" placement="left">
               <button
                 type="button"
-                className={styles.bulkBtn}
+                className={`${buttonStyles.iconButton} ${sidebarStyles.iconButton} ${styles.bulkBtn}`}
                 onClick={onMuteAllVideo}
                 disabled={!canMuteAllVideo}
                 aria-label="Turn off all cameras"
@@ -62,7 +67,7 @@ export function ParticipantsHeader({
             <Tooltip text="Mute all participants" placement="left">
               <button
                 type="button"
-                className={styles.bulkBtn}
+                className={`${buttonStyles.iconButton} ${sidebarStyles.iconButton} ${styles.bulkBtn}`}
                 onClick={onMuteAllAudio}
                 disabled={!canMuteAllAudio}
                 aria-label="Mute all participants"
@@ -76,7 +81,7 @@ export function ParticipantsHeader({
           <Tooltip text="Close participants" placement="left">
             <button
               type="button"
-              className={`${styles.closeButton} ${responsiveStyles.mobileCloseButton}`}
+              className={`${buttonStyles.iconButton} ${buttonStyles.focusRing} ${sidebarStyles.iconButton} ${styles.closeButton} ${responsiveStyles.mobileCloseButton}`}
               onClick={onClose}
               aria-label="Close participants"
             >

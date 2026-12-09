@@ -1,5 +1,5 @@
-export const DISPLAY_NAME_STORAGE_KEY = "hostpresent.displayName";
-export const PARTICIPANT_MODE_STORAGE_KEY = "hostpresent.participantMode";
+const DISPLAY_NAME_STORAGE_KEY = "hostpresent.displayName";
+const PARTICIPANT_MODE_STORAGE_KEY = "hostpresent.participantMode";
 
 export const PARTICIPANT_MODE = {
   AVAILABLE: "available",

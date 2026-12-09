@@ -1,4 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
+import { createRecordingStorageMock as mockCreateRecordingStorageMock } from "@/test/recordingStorageMock";
 
 HTMLCanvasElement.prototype.getContext = jest.fn(() => ({
   drawImage: jest.fn(),
@@ -84,24 +85,18 @@ jest.mock("./webCodecsRecording", () => ({
 jest.spyOn(CanvasVideoRenderer.prototype, "setTrack");
 jest.spyOn(RecordingAudioMixer.prototype, "updateTracks");
 
-jest.mock("@/components/meeting/Recording/recordingStorage", () => ({
-  closeActiveRecordingSegment: jest.fn().mockResolvedValue(undefined),
-  clearSavedRecording: jest.fn().mockResolvedValue(undefined),
-  createRecordingSession: jest.fn().mockResolvedValue({
-    id: "session-1",
-    sessionName: "Test Session",
-    tracks: {
-      video: { stream: "video", chunkCount: 0 },
-      audio: { stream: "audio", chunkCount: 0 },
-    },
+jest.mock("@/components/meeting/Recording/recordingStorage", () =>
+  mockCreateRecordingStorageMock({
+    createRecordingSession: jest.fn().mockResolvedValue({
+      id: "session-1",
+      sessionName: "Test Session",
+      tracks: {
+        video: { stream: "video", chunkCount: 0 },
+        audio: { stream: "audio", chunkCount: 0 },
+      },
+    }),
   }),
-  flushRecordingWrites: jest.fn().mockResolvedValue(undefined),
-  getRecordingStorageEstimate: jest.fn().mockResolvedValue(null),
-  getRecordingStoragePreflight: jest.fn().mockResolvedValue({ allowed: true }),
-  loadSavedRecording: jest.fn().mockResolvedValue(null),
-  saveRecordingFragment: jest.fn().mockResolvedValue(undefined),
-  updateRecordingSession: jest.fn().mockResolvedValue(undefined),
-}));
+);
 
 jest.mock("@/components/meeting/Recording/recordingExport", () => ({
   deliverRecordingExports: jest.fn().mockResolvedValue(undefined),

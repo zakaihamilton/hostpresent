@@ -32,6 +32,29 @@ function renderChatPanel(props = {}) {
   return { ...view, ...handlers };
 }
 
+const recipientTriggerLabel = "Select message recipient";
+
+async function openRecipientDropdown(
+  participants = [
+    { id: "p1", name: "Alice" },
+    { id: "p2", name: "Bob" },
+  ],
+) {
+  const user = userEvent.setup();
+  renderChatPanel({ participants });
+  await user.click(screen.getByLabelText(recipientTriggerLabel));
+  return { user, listbox: screen.getByRole("listbox") };
+}
+
+async function selectRecipient(name) {
+  const { user, listbox } = await openRecipientDropdown([{ id: "p1", name }]);
+  const option = within(listbox)
+    .getAllByRole("option")
+    .find((candidate) => candidate.textContent.includes(name));
+  await user.click(option);
+  return { user, trigger: screen.getByLabelText(recipientTriggerLabel) };
+}
+
 describe("ChatPanel", () => {
   describe("empty state", () => {
     it("renders empty state when no messages", () => {
@@ -216,58 +239,31 @@ describe("ChatPanel", () => {
     });
 
     it("opens dropdown when trigger is clicked", async () => {
-      const user = userEvent.setup();
-      const participants = [
-        { id: "p1", name: "Alice" },
-        { id: "p2", name: "Bob" },
-      ];
-      renderChatPanel({ participants });
-
-      await user.click(screen.getByLabelText("Select message recipient"));
-
-      const listbox = screen.getByRole("listbox");
+      const { listbox } = await openRecipientDropdown();
       expect(listbox).toBeInTheDocument();
       expect(within(listbox).getByText("Alice")).toBeInTheDocument();
       expect(within(listbox).getByText("Bob")).toBeInTheDocument();
     });
 
     it("lists everyone plus all participants as options", async () => {
-      const user = userEvent.setup();
-      const participants = [
-        { id: "p1", name: "Alice" },
-        { id: "p2", name: "Bob" },
-      ];
-      renderChatPanel({ participants });
+      const { listbox } = await openRecipientDropdown();
 
-      await user.click(screen.getByLabelText("Select message recipient"));
-
-      const options = screen.getAllByRole("option");
+      const options = within(listbox).getAllByRole("option");
       expect(options).toHaveLength(3);
       expect(options[0].textContent).toContain("Everyone");
     });
 
     it("selects a participant and shows their name on trigger", async () => {
-      const user = userEvent.setup();
-      const participants = [{ id: "p1", name: "Alice" }];
-      renderChatPanel({ participants });
-
-      await user.click(screen.getByLabelText("Select message recipient"));
-      const options = screen.getAllByRole("option");
-      const aliceOption = options.find((o) => o.textContent.includes("Alice"));
-      await user.click(aliceOption);
+      const { trigger } = await selectRecipient("Alice");
 
       // Trigger should now show the selected name
-      const trigger = screen.getByLabelText("Select message recipient");
       expect(within(trigger).getByText("Alice")).toBeInTheDocument();
     });
 
     it("shows 'Everyone' option as selected by default", async () => {
-      const user = userEvent.setup();
-      renderChatPanel({ participants: [{ id: "p1", name: "Alice" }] });
-
-      await user.click(screen.getByLabelText("Select message recipient"));
-
-      const listbox = screen.getByRole("listbox");
+      const { listbox } = await openRecipientDropdown([
+        { id: "p1", name: "Alice" },
+      ]);
       const everyoneOption = within(listbox)
         .getByText("Everyone")
         .closest('[role="option"]');
@@ -275,17 +271,10 @@ describe("ChatPanel", () => {
     });
 
     it("shows selected state on the chosen participant", async () => {
-      const user = userEvent.setup();
-      const participants = [{ id: "p1", name: "Alice" }];
-      renderChatPanel({ participants });
-
-      await user.click(screen.getByLabelText("Select message recipient"));
-      const options = screen.getAllByRole("option");
-      const aliceOption = options.find((o) => o.textContent.includes("Alice"));
-      await user.click(aliceOption);
+      const { user, trigger } = await selectRecipient("Alice");
 
       // Re-open to check Alice is now selected
-      await user.click(screen.getByLabelText("Select message recipient"));
+      await user.click(trigger);
       const allOptions = screen.getAllByRole("option");
       const selectedAlice = allOptions.find(
         (o) =>
@@ -296,27 +285,13 @@ describe("ChatPanel", () => {
     });
 
     it("shows '(private)' hint when a recipient is selected", async () => {
-      const user = userEvent.setup();
-      const participants = [{ id: "p1", name: "Alice" }];
-      renderChatPanel({ participants });
-
-      await user.click(screen.getByLabelText("Select message recipient"));
-      const options = screen.getAllByRole("option");
-      const aliceOption = options.find((o) => o.textContent.includes("Alice"));
-      await user.click(aliceOption);
+      await selectRecipient("Alice");
 
       expect(screen.getByText("(private)")).toBeInTheDocument();
     });
 
     it("updates placeholder for private message", async () => {
-      const user = userEvent.setup();
-      const participants = [{ id: "p1", name: "Alice" }];
-      renderChatPanel({ participants });
-
-      await user.click(screen.getByLabelText("Select message recipient"));
-      const options = screen.getAllByRole("option");
-      const aliceOption = options.find((o) => o.textContent.includes("Alice"));
-      await user.click(aliceOption);
+      await selectRecipient("Alice");
 
       expect(
         screen.getByPlaceholderText("Message Alice\u2026"),

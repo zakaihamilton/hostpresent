@@ -5,7 +5,7 @@ function createCorrelationId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
-export function getDiagnosticSessionId() {
+function getDiagnosticSessionId() {
   try {
     const existing = window.sessionStorage.getItem(STORAGE_KEY);
     if (existing) return existing;

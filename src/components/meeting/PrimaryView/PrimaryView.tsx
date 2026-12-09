@@ -3,6 +3,7 @@ import { VideoPlayer } from "@/components/meeting/VideoPlayer";
 import { MicOff, VideoOff } from "@/components/ui/Icons";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { formatDuration } from "@/lib/formatDuration";
+import connectionStyles from "../ConnectionStatusDot.module.css";
 import styles from "./PrimaryView.module.css";
 
 export const PrimaryView = memo(function PrimaryView({
@@ -89,7 +90,7 @@ export const PrimaryView = memo(function PrimaryView({
               aria-label="View connection diagnostics"
             >
               <span
-                className={`${styles.connectionDot} ${styles[`connectionDot_${connectionStatus}`]}`}
+                className={`${connectionStyles.dot} ${connectionStyles[connectionStatus] ?? ""}`}
               />
               <span className={styles.connectionStatusLabel}>
                 {connectionStatus === "connected"

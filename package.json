@@ -37,7 +37,7 @@
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "mediabunny": "^1.50.8",
-    "next": "16.4.6",
+    "next": "16.5.1",
     "peerjs": "^1.5.5",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -70,7 +70,7 @@
     "license-checker": "^25.0.1",
     "markdownlint-cli2": "^0.23.2",
     "peerovo": "github:zakaihamilton/peerovo#ba63510bf4bad3f968c6d7464db11c7faf7475df",
-    "repnix": "^1.1.0",
+    "repnix": "^1.2.0",
     "stylelint": "^17.11.1",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^5.9.3"

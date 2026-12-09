@@ -14,7 +14,7 @@ export async function chooseRecordingDirectory() {
   }
 }
 
-export function downloadRecordingFile(blob, filename) {
+function downloadRecordingFile(blob, filename) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.style.display = "none";
@@ -206,7 +206,7 @@ export async function deliverIndexedDbExport({
   );
 }
 
-export function deliverRecordingExport({
+function deliverRecordingExport({
   storage = "opfs",
   ...options
 }: {

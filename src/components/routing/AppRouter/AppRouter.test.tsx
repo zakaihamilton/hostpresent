@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { APP_ROLE, APP_VIEW } from "@/hooks/hashRouter";
+import { createRoomSessionMock as mockCreateRoomSessionMock } from "@/test/roomSessionMock";
 import { AppRouter } from "./AppRouter";
 
 jest.mock("@/components/welcome/WelcomeView", () => ({
@@ -28,16 +29,7 @@ jest.mock("@/hooks/routeToken", () => ({
   useRouteToken: jest.fn(() => ({ token: null, loading: false, error: "" })),
 }));
 
-jest.mock("@/hooks/roomSession", () => ({
-  ROOM_SESSION_STATUS: {
-    IDLE: "idle",
-    LOADING: "loading",
-    WAITING: "waiting",
-    OPEN: "open",
-    ERROR: "error",
-  },
-  useRoomSession: () => ({ status: "open" }),
-}));
+jest.mock("@/hooks/roomSession", () => mockCreateRoomSessionMock());
 
 describe("AppRouter", () => {
   it("renders welcome view", async () => {

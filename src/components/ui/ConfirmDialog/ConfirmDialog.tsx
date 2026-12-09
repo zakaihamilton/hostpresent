@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import modalStyles from "../ModalSurface.module.css";
 import styles from "./ConfirmDialog.module.css";
 
 export function ConfirmDialog({
@@ -50,10 +51,10 @@ export function ConfirmDialog({
       : styles.confirmBtn;
 
   return (
-    <div className={styles.backdrop}>
+    <div className={modalStyles.backdrop}>
       <button
         type="button"
-        className={styles.backdropDismiss}
+        className={modalStyles.backdropDismiss}
         onClick={onCancel}
         aria-label="Cancel dialog"
       />
@@ -62,7 +63,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className={styles.dialog}
+        className={`${modalStyles.dialog} ${styles.dialog}`}
       >
         <h2 id={titleId} className={styles.title}>
           {title}

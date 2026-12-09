@@ -5,13 +5,7 @@
 }
 
 .titleInput {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-hover);
-  color: var(--text-main);
-  font-size: 0.8125rem;
   font-weight: 600;
-  padding: 0.5rem 0.75rem;
   outline: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }

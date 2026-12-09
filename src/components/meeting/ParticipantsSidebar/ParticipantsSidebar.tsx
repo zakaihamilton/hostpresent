@@ -2,6 +2,7 @@ import { memo, useCallback, useMemo } from "react";
 import { VirtualList } from "@/components/Widgets";
 import { PARTICIPANT_MODE } from "@/lib/settings/displayNameSettings";
 import responsiveStyles from "../ResponsiveSidebar.module.css";
+import sidebarStyles from "../SidebarFrame.module.css";
 import { ParticipantRow } from "./ParticipantRow";
 import { ParticipantsHeader } from "./ParticipantsHeader";
 import styles from "./ParticipantsSidebar.module.css";
@@ -184,19 +185,21 @@ export const ParticipantsSidebar = memo(function ParticipantsSidebar({
   return (
     <div
       className={[
-        styles.slot,
+        sidebarStyles.slot,
         responsiveStyles.mobileSlot,
         responsiveStyles.mobileSlotMargin,
-        !visible && styles.slotClosed,
+        !visible && sidebarStyles.slotClosed,
         !visible && responsiveStyles.mobileClosedSlot,
         !visible && responsiveStyles.mobileClosedSlotTransition,
-        flex && styles.slotFlex,
+        flex && sidebarStyles.slotFlex,
       ]
         .filter(Boolean)
         .join(" ")}
       aria-hidden={!visible}
     >
-      <aside className={`${styles.sidebar} ${responsiveStyles.mobilePanel}`}>
+      <aside
+        className={`${sidebarStyles.panel} ${responsiveStyles.mobilePanel}`}
+      >
         <ParticipantsHeader
           totalCount={totalCount}
           remoteCount={remoteCount}

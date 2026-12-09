@@ -1,5 +1,7 @@
 import {
   clearParticipantRooms,
+  getActiveParticipantRoom,
+  getParticipantRoomByJoinCode,
   listParticipantRooms,
   saveParticipantRoom,
 } from "./participantRoomSettings";
@@ -52,5 +54,18 @@ describe("participantRoomSettings", () => {
 
     expect(listParticipantRooms()).toHaveLength(1);
     expect(listParticipantRooms()[0].participantToken).toBe("token-new");
+  });
+
+  it("loads the active room and looks up rooms by join code", () => {
+    saveParticipantRoom({
+      roomId: "room-1",
+      participantToken: "token-active",
+      joinCode: "WXYZ-1234",
+    });
+
+    expect(getActiveParticipantRoom()?.participantToken).toBe("token-active");
+    expect(getParticipantRoomByJoinCode("wxyz-1234")?.participantToken).toBe(
+      "token-active",
+    );
   });
 });

@@ -1,3 +1,4 @@
+import spinnerStyles from "../Spinner.module.css";
 import styles from "./MeetingLoading.module.css";
 
 export function MeetingLoading({
@@ -8,7 +9,7 @@ export function MeetingLoading({
   return (
     <output className={styles.page} aria-live="polite">
       <div className={styles.card}>
-        <div className={styles.spinner} aria-hidden />
+        <div className={spinnerStyles.spinner} aria-hidden />
         <div className={styles.copy}>
           <p className={styles.message}>{message}</p>
           <p className={styles.detail}>

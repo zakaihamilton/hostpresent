@@ -1,0 +1,16 @@
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.focusRing:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

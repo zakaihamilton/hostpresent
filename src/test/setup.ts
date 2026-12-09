@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom";
+import { createMediaStream } from "./helpers";
 
 process.env.ROOM_TOKEN_SECRET = "test-room-token-secret-with-at-least-32-bytes";
 
@@ -46,15 +47,7 @@ Element.prototype.scrollIntoView = () => {};
 Object.defineProperty(global.navigator, "mediaDevices", {
   configurable: true,
   value: {
-    getUserMedia: jest.fn().mockResolvedValue({
-      id: "test-stream",
-      active: true,
-      getTracks: () => [],
-      getAudioTracks: () => [],
-      getVideoTracks: () => [],
-      addTrack: () => {},
-      removeTrack: () => {},
-    }),
+    getUserMedia: jest.fn().mockResolvedValue(createMediaStream()),
     getDisplayMedia: jest.fn().mockResolvedValue({
       id: "screen-stream",
       active: true,

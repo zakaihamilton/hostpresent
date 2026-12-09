@@ -1,0 +1,22 @@
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.connected {
+  background-color: var(--success, #10b981);
+  box-shadow: 0 0 6px var(--success, #10b981);
+}
+
+.connecting {
+  background-color: var(--warning, #f59e0b);
+  box-shadow: 0 0 6px var(--warning, #f59e0b);
+}
+
+.error {
+  background-color: var(--danger, #ef4444);
+  box-shadow: 0 0 6px var(--danger, #ef4444);
+}

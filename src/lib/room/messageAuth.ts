@@ -80,7 +80,7 @@ const PARTICIPANT_STATUS_BROADCAST_TYPES = new Set<string>([
   SIGNALING_MESSAGE.PARTICIPANT_SCREEN_SHARE_STOPPED,
 ]);
 
-export function isHostCommandMessage(
+function isHostCommandMessage(
   message: unknown,
 ): message is SignalingMessage & { type: HostCommandType } {
   return (

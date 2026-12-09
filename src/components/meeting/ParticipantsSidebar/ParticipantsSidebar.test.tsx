@@ -2,32 +2,41 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ParticipantsSidebar } from "./ParticipantsSidebar";
 
+const defaultSidebarProps = {
+  visible: true,
+  audioList: [],
+  videoParticipants: [],
+  peerParticipants: [],
+  isVideoMuted: false,
+  isAudioMuted: false,
+  isHost: true,
+  onMuteParticipantVideo: () => {},
+  onMuteParticipantAudio: () => {},
+  onMuteAllVideo: () => {},
+  onMuteAllAudio: () => {},
+  canMuteAllVideo: false,
+  canMuteAllAudio: false,
+};
+
+function renderSidebar(props = {}) {
+  return render(<ParticipantsSidebar {...defaultSidebarProps} {...props} />);
+}
+
 describe("ParticipantsSidebar", () => {
   it("renders host and remote participants", () => {
-    render(
-      <ParticipantsSidebar
-        visible
-        audioList={[]}
-        videoParticipants={[
-          {
-            id: "p1",
-            name: "Alex",
-            avatarColor: "#000",
-            isAudioMuted: false,
-            isVideoMuted: false,
-          },
-        ]}
-        isVideoMuted={false}
-        isAudioMuted={false}
-        isHost
-        onMuteParticipantVideo={() => {}}
-        onMuteParticipantAudio={() => {}}
-        onMuteAllVideo={() => {}}
-        onMuteAllAudio={() => {}}
-        canMuteAllVideo
-        canMuteAllAudio
-      />,
-    );
+    renderSidebar({
+      videoParticipants: [
+        {
+          id: "p1",
+          name: "Alex",
+          avatarColor: "#000",
+          isAudioMuted: false,
+          isVideoMuted: false,
+        },
+      ],
+      canMuteAllVideo: true,
+      canMuteAllAudio: true,
+    });
 
     expect(screen.getByText("Participants")).toBeInTheDocument();
     expect(screen.getByText("2")).toBeInTheDocument();
@@ -41,17 +50,7 @@ describe("ParticipantsSidebar", () => {
   });
 
   it("does not show host moderation guidance to participants", () => {
-    render(
-      <ParticipantsSidebar
-        visible
-        audioList={[]}
-        videoParticipants={[]}
-        peerParticipants={[]}
-        isVideoMuted={false}
-        isAudioMuted={false}
-        isHost={false}
-      />,
-    );
+    renderSidebar({ isHost: false });
 
     expect(
       screen.queryByText(/removal and bans aren’t available/i),
@@ -62,23 +61,7 @@ describe("ParticipantsSidebar", () => {
     const user = userEvent.setup();
     const onClose = jest.fn();
 
-    render(
-      <ParticipantsSidebar
-        visible
-        audioList={[]}
-        videoParticipants={[]}
-        isVideoMuted={false}
-        isAudioMuted={false}
-        isHost
-        onClose={onClose}
-        onMuteParticipantVideo={() => {}}
-        onMuteParticipantAudio={() => {}}
-        onMuteAllVideo={() => {}}
-        onMuteAllAudio={() => {}}
-        canMuteAllVideo={false}
-        canMuteAllAudio={false}
-      />,
-    );
+    renderSidebar({ onClose });
 
     await user.click(
       screen.getByRole("button", { name: "Close participants" }),
@@ -91,30 +74,21 @@ describe("ParticipantsSidebar", () => {
     const onMuteAllVideo = jest.fn();
     const onMuteAllAudio = jest.fn();
 
-    render(
-      <ParticipantsSidebar
-        visible
-        audioList={[]}
-        videoParticipants={[
-          {
-            id: "p1",
-            name: "Alex",
-            avatarColor: "#000",
-            isAudioMuted: false,
-            isVideoMuted: false,
-          },
-        ]}
-        isVideoMuted={false}
-        isAudioMuted={false}
-        isHost
-        onMuteParticipantVideo={() => {}}
-        onMuteParticipantAudio={() => {}}
-        onMuteAllVideo={onMuteAllVideo}
-        onMuteAllAudio={onMuteAllAudio}
-        canMuteAllVideo
-        canMuteAllAudio
-      />,
-    );
+    renderSidebar({
+      videoParticipants: [
+        {
+          id: "p1",
+          name: "Alex",
+          avatarColor: "#000",
+          isAudioMuted: false,
+          isVideoMuted: false,
+        },
+      ],
+      onMuteAllVideo,
+      onMuteAllAudio,
+      canMuteAllVideo: true,
+      canMuteAllAudio: true,
+    });
 
     await user.click(
       screen.getByRole("button", { name: "Turn off all cameras" }),
@@ -137,22 +111,11 @@ describe("ParticipantsSidebar", () => {
       isScreenSharing: false,
     };
 
-    const { rerender } = render(
-      <ParticipantsSidebar
-        visible
-        audioList={[]}
-        videoParticipants={[participant]}
-        isVideoMuted={false}
-        isAudioMuted={false}
-        isHost
-        onMuteParticipantVideo={() => {}}
-        onMuteParticipantAudio={() => {}}
-        onMuteAllVideo={() => {}}
-        onMuteAllAudio={() => {}}
-        canMuteAllVideo
-        canMuteAllAudio
-      />,
-    );
+    const { rerender } = renderSidebar({
+      videoParticipants: [participant],
+      canMuteAllVideo: true,
+      canMuteAllAudio: true,
+    });
 
     expect(
       screen.getByRole("button", { name: "Turn off camera" }),
@@ -163,8 +126,9 @@ describe("ParticipantsSidebar", () => {
 
     rerender(
       <ParticipantsSidebar
-        visible
-        audioList={[]}
+        {...defaultSidebarProps}
+        canMuteAllVideo
+        canMuteAllAudio
         videoParticipants={[
           {
             ...participant,
@@ -173,15 +137,6 @@ describe("ParticipantsSidebar", () => {
             isScreenSharing: true,
           },
         ]}
-        isVideoMuted={false}
-        isAudioMuted={false}
-        isHost
-        onMuteParticipantVideo={() => {}}
-        onMuteParticipantAudio={() => {}}
-        onMuteAllVideo={() => {}}
-        onMuteAllAudio={() => {}}
-        canMuteAllVideo
-        canMuteAllAudio
       />,
     );
 

@@ -1,7 +1,11 @@
-const DB_NAME = "HPRecording";
-const STORE_NAME = "data";
+import {
+  clearRecordingDatabase,
+  readRecordingDatabaseValue as loadValue,
+  RECORDING_STORAGE_VERSION as STORAGE_VERSION,
+  storeRecordingDatabaseValue as storeValue,
+} from "./recordingDatabase";
+
 const MANIFEST_KEY = "manifest";
-const STORAGE_VERSION = 4;
 const OPFS_DIRECTORY = "hostpresent-recordings";
 let writeQueue = Promise.resolve();
 
@@ -12,42 +16,6 @@ function queueWrite(operation) {
 
 export function flushRecordingWrites() {
   return writeQueue;
-}
-
-function openDB(): Promise<IDBDatabase> {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, STORAGE_VERSION);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME);
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function storeValue(key, value) {
-  const db = await openDB();
-  return new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).put(value, key);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-
-async function loadValue(key) {
-  const db = await openDB();
-  return new Promise<any>((resolve, reject) => {
-    const request = db
-      .transaction(STORE_NAME, "readonly")
-      .objectStore(STORE_NAME)
-      .get(key);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
 }
 
 function migrateManifest(manifest) {
@@ -76,7 +44,7 @@ function chunkKey(stream, index) {
   return `chunk:${stream}:${String(index).padStart(9, "0")}`;
 }
 
-export function recordingExportChunkKey(sessionId, filename, index) {
+function recordingExportChunkKey(sessionId, filename, index) {
   return `export:${sessionId}:${filename}:${String(index).padStart(9, "0")}`;
 }
 
@@ -337,11 +305,5 @@ export async function clearSavedRecording({
       .removeEntry(manifest.id, { recursive: true })
       .catch(() => {});
   }
-  const db = await openDB();
-  return new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).clear();
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
+  return clearRecordingDatabase();
 }

@@ -5,7 +5,6 @@ const SECURITY_HEADERS = {
   "Referrer-Policy": "no-referrer",
 };
 
-const MAX_TOKEN_LENGTH = 2048;
 const DEFAULT_MAX_BODY_BYTES = 16_384;
 
 export function applySecurityHeaders(response: Response): Response {
@@ -13,20 +12,6 @@ export function applySecurityHeaders(response: Response): Response {
     response.headers.set(name, value);
   }
   return response;
-}
-
-export function validateTokenParam(
-  token: unknown,
-): { ok: true } | { ok: false; error: string } {
-  if (!token || typeof token !== "string") {
-    return { ok: false, error: "[E061] Token required" };
-  }
-
-  if (token.length > MAX_TOKEN_LENGTH) {
-    return { ok: false, error: "[E062] Token too long" };
-  }
-
-  return { ok: true };
 }
 
 interface ValidateJsonPostOptions {

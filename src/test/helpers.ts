@@ -9,3 +9,10 @@ export function createMediaStream() {
     removeTrack: () => {},
   };
 }
+
+export function createMockStream(tracks = []) {
+  return {
+    getVideoTracks: () => tracks.filter((track) => track.kind === "video"),
+    getAudioTracks: () => tracks.filter((track) => track.kind === "audio"),
+  };
+}

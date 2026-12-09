@@ -241,29 +241,6 @@
   }
 }
 
-.connectionDot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.connectionDot_connected {
-  background-color: var(--success, #10b981);
-  box-shadow: 0 0 6px var(--success, #10b981);
-}
-
-.connectionDot_connecting {
-  background-color: var(--warning, #f59e0b);
-  box-shadow: 0 0 6px var(--warning, #f59e0b);
-}
-
-.connectionDot_error {
-  background-color: var(--danger, #ef4444);
-  box-shadow: 0 0 6px var(--danger, #ef4444);
-}
-
 .connectionBadge {
   background: rgba(15, 23, 42, 0.75);
   backdrop-filter: blur(8px);

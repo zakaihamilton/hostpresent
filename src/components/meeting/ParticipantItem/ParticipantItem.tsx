@@ -8,6 +8,7 @@ import {
   VideoOff,
 } from "@/components/ui/Icons";
 import { Tooltip } from "@/components/ui/Tooltip";
+import stateStyles from "../ParticipantModeState.module.css";
 import styles from "./ParticipantItem.module.css";
 
 function MediaStatus({
@@ -227,7 +228,7 @@ export const ParticipantItem = memo(function ParticipantItem({
           >
             <button
               type="button"
-              className={`${styles.focusBtn} ${isFocused ? styles.focusBtnActive : ""}`}
+              className={`${styles.focusBtn} ${isFocused ? stateStyles.active : ""}`}
               onClick={onFocus}
               aria-label={isFocused ? "Auto-Focus" : `Focus on ${name}`}
             >

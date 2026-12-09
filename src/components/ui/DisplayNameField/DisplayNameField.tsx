@@ -1,3 +1,4 @@
+import fieldStyles from "@/components/ui/TextFieldBase.module.css";
 import { MAX_DISPLAY_NAME_LENGTH } from "@/lib/settings/displayNameSettings";
 import styles from "./DisplayNameField.module.css";
 
@@ -27,7 +28,7 @@ export function DisplayNameField({
       </label>
       <input
         id={id}
-        className={styles.input}
+        className={`${fieldStyles.surfaceControl} ${fieldStyles.textField} ${styles.input}`}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}

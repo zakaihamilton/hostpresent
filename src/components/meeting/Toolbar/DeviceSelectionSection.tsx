@@ -1,3 +1,4 @@
+import hiddenStyles from "@/components/ui/VisuallyHidden.module.css";
 import styles from "./MediaControls.module.css";
 
 export function DeviceSelectionSection({
@@ -41,7 +42,7 @@ export function DeviceSelectionSection({
         <p className={styles.menuEmpty}>{emptyMessage}</p>
       ) : (
         <fieldset className={styles.menuFieldset}>
-          <legend className={styles.menuLegend}>{legend}</legend>
+          <legend className={hiddenStyles.visuallyHidden}>{legend}</legend>
           {devices.map((device, index) => (
             <label
               key={device.deviceId}

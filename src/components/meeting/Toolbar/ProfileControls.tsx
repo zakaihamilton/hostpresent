@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ParticipantModeToggle } from "@/components/meeting/ParticipantModeToggle";
 import { DisplayNameField } from "@/components/ui/DisplayNameField";
@@ -19,12 +12,11 @@ import {
 } from "@/lib/settings/displayNameSettings";
 import styles from "./ProfileControls.module.css";
 import { ProfileDeviceSettings } from "./ProfileDeviceSettings";
-import { computePopupPosition } from "./popupPosition";
+import sharedStyles from "./ToolbarMenuShared.module.css";
+import type { DeviceSettingsProps } from "./ToolbarTypes";
+import { toolbarButtonClass } from "./toolbarButtonClass";
+import { useAnchoredMenuPosition } from "./useAnchoredMenuPosition";
 import { useMicrophoneTest } from "./useMicrophoneTest";
-
-function btnClass(...classes) {
-  return [styles.btn, ...classes.filter(Boolean)].join(" ");
-}
 
 export function ProfileControls({
   displayName,
@@ -43,28 +35,13 @@ export function ProfileControls({
   availableCameras = [],
   selectedCamera = "",
   onCameraChange = null,
-}: {
+}: DeviceSettingsProps & {
   displayName?: any;
   onDisplayNameChange?: any;
   participantMode?: any;
   onParticipantModeChange?: any;
-  availableMicrophones?: any;
-  selectedMicrophone?: any;
-  onMicrophoneChange?: any;
-  isVoiceIsolationEnabled?: any;
-  isVoiceIsolationChanging?: any;
-  onVoiceIsolationChange?: any;
-  availableSpeakers?: any;
-  selectedSpeaker?: any;
-  onSpeakerChange?: any;
-  availableCameras?: any;
-  selectedCamera?: any;
-  onCameraChange?: any;
 }) {
   const [popupOpen, setPopupOpen] = useState(false);
-  const [popupCoords, setPopupCoords] = useState({ top: 0, left: 0 });
-  const [popupPositioned, setPopupPositioned] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [localDisplayName, setLocalDisplayName] = useState(displayName);
   const { micTestState, micTestLevel, micTestStatus, handleTestMicrophone } =
     useMicrophoneTest(selectedMicrophone);
@@ -75,6 +52,14 @@ export function ProfileControls({
   const popupRef = useRef(null);
   const popupId = useId();
   const headingId = `${popupId}-heading`;
+  const {
+    coords: popupCoords,
+    mounted,
+    positioned: popupPositioned,
+  } = useAnchoredMenuPosition(popupOpen, anchorRef, popupRef, {
+    gap: 12,
+    align: "left",
+  });
 
   const resolvedName = resolveDisplayName(displayName);
   const hasParticipantMode = Boolean(
@@ -90,44 +75,11 @@ export function ProfileControls({
     }
   }, []);
 
-  const updatePopupPosition = useCallback(() => {
-    const anchor = anchorRef.current;
-    const popup = popupRef.current;
-    if (!anchor || !popup) return;
-
-    const anchorRect = anchor.getBoundingClientRect();
-    const popupRect = popup.getBoundingClientRect();
-    setPopupCoords(computePopupPosition(anchorRect, popupRect, { gap: 12 }));
-  }, []);
-
   useEffect(() => {
     if (popupOpen) {
       setLocalDisplayName(displayName);
     }
   }, [popupOpen, displayName]);
-
-  useLayoutEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!popupOpen) {
-      setPopupPositioned(false);
-      return;
-    }
-
-    updatePopupPosition();
-    setPopupPositioned(true);
-
-    const handleReposition = () => updatePopupPosition();
-    window.addEventListener("resize", handleReposition);
-    window.addEventListener("scroll", handleReposition, true);
-
-    return () => {
-      window.removeEventListener("resize", handleReposition);
-      window.removeEventListener("scroll", handleReposition, true);
-    };
-  }, [popupOpen, updatePopupPosition]);
 
   useEffect(() => {
     if (!popupOpen) return;
@@ -186,7 +138,11 @@ export function ProfileControls({
           <button
             ref={triggerRef}
             type="button"
-            className={btnClass(popupOpen && styles.btnActive)}
+            className={toolbarButtonClass(
+              "rounded",
+              styles.btn,
+              popupOpen && sharedStyles.buttonActive,
+            )}
             aria-expanded={popupOpen}
             aria-haspopup="dialog"
             aria-controls={popupId}

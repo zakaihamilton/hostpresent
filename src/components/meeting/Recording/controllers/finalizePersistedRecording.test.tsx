@@ -25,6 +25,20 @@ function createWorker() {
   };
 }
 
+function startFinalization() {
+  const worker = createWorker();
+  createWebCodecsRecordingWorker.mockReturnValue(worker);
+  const workerRef = { current: null };
+  const result = finalizePersistedRecording({
+    exportDirectoryRef: { current: null },
+    recordingSessionRef: { current: { id: "recording-1" } },
+    sessionName: "Meeting",
+    updateProgress: jest.fn(),
+    workerRef,
+  });
+  return { worker, workerRef, result };
+}
+
 beforeEach(() => {
   flushRecordingWrites.mockResolvedValue(undefined);
   updateRecordingSession.mockResolvedValue(undefined);
@@ -33,17 +47,7 @@ beforeEach(() => {
 
 describe("finalizePersistedRecording", () => {
   it("resolves as recoverable failure when the export worker crashes", async () => {
-    const worker = createWorker();
-    createWebCodecsRecordingWorker.mockReturnValue(worker);
-    const workerRef = { current: null };
-
-    const result = finalizePersistedRecording({
-      exportDirectoryRef: { current: null },
-      recordingSessionRef: { current: { id: "recording-1" } },
-      sessionName: "Meeting",
-      updateProgress: jest.fn(),
-      workerRef,
-    });
+    const { worker, workerRef, result } = startFinalization();
     await Promise.resolve();
     worker.onerror({ message: "Worker crashed" });
 
@@ -56,17 +60,8 @@ describe("finalizePersistedRecording", () => {
   });
 
   it("does not terminate a replacement worker during late cleanup", async () => {
-    const worker = createWorker();
     const replacement = createWorker();
-    createWebCodecsRecordingWorker.mockReturnValue(worker);
-    const workerRef = { current: null };
-    const result = finalizePersistedRecording({
-      exportDirectoryRef: { current: null },
-      recordingSessionRef: { current: { id: "recording-1" } },
-      sessionName: "Meeting",
-      updateProgress: jest.fn(),
-      workerRef,
-    });
+    const { worker, workerRef, result } = startFinalization();
     await Promise.resolve();
     workerRef.current = replacement;
     worker.onerror({ message: "Worker crashed" });
