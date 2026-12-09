@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import panelStyles from "@/components/ui/PanelSurface.module.css";
+import fieldStyles from "@/components/ui/TextFieldBase.module.css";
 import { Tooltip } from "@/components/ui/Tooltip";
 import styles from "./RecentRoomsPopup.module.css";
 
@@ -77,7 +79,7 @@ export function RecentRoomsPopup({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={styles.panel}
+        className={`${panelStyles.panelSurface} ${styles.panel}`}
         tabIndex={-1}
       >
         <div className={styles.header}>
@@ -107,7 +109,7 @@ export function RecentRoomsPopup({
                   <li key={roomToken} className={styles.itemRow}>
                     <button
                       type="button"
-                      className={`${styles.item} ${isActive ? styles.itemActive : ""}`}
+                      className={`${fieldStyles.surfaceControl} ${styles.item} ${isActive ? styles.itemActive : ""}`}
                       onClick={() => handleSelect(room)}
                       aria-current={isActive ? "true" : undefined}
                     >
@@ -142,7 +144,7 @@ export function RecentRoomsPopup({
         <div className={styles.footer}>
           <button
             type="button"
-            className={styles.clearButton}
+            className={`${fieldStyles.surfaceControl} ${styles.clearButton}`}
             onClick={handleClear}
             disabled={rooms.length === 0}
           >

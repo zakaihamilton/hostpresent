@@ -1,0 +1,11 @@
+.surfaceControl {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.textField {
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem;
+}

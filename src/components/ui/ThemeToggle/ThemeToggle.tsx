@@ -3,7 +3,7 @@
 import { Moon, Sun } from "@/components/ui/Icons";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { useTheme } from "@/hooks/useTheme";
-import styles from "./ThemeToggle.module.css";
+import styles from "../SquareIconButton.module.css";
 
 export function ThemeToggle({ className = "" }: { className?: any }) {
   const { isDark, toggleTheme } = useTheme();
@@ -13,7 +13,7 @@ export function ThemeToggle({ className = "" }: { className?: any }) {
     <Tooltip text={label} placement="bottom">
       <button
         type="button"
-        className={`${styles.button} ${className}`.trim()}
+        className={`${styles.button} ${styles.themeButton} ${className}`.trim()}
         onClick={toggleTheme}
         aria-label={label}
       >

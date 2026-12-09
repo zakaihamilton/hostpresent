@@ -1,7 +1,9 @@
+import hiddenStyles from "@/components/ui/VisuallyHidden.module.css";
 import {
   PARTICIPANT_MODE,
   participantModeLabel,
 } from "@/lib/settings/displayNameSettings";
+import stateStyles from "../ParticipantModeState.module.css";
 import styles from "./ParticipantModeToggle.module.css";
 
 export function ParticipantModeToggle({
@@ -17,10 +19,12 @@ export function ParticipantModeToggle({
     <fieldset
       className={`${styles.group} ${compact ? styles.groupCompact : ""}`}
     >
-      <legend className={styles.legend}>Participation mode</legend>
+      <legend className={hiddenStyles.visuallyHidden}>
+        Participation mode
+      </legend>
       <button
         type="button"
-        className={`${styles.option} ${value === PARTICIPANT_MODE.AVAILABLE ? styles.optionActive : ""}`}
+        className={`${styles.option} ${value === PARTICIPANT_MODE.AVAILABLE ? stateStyles.active : ""}`}
         aria-pressed={value === PARTICIPANT_MODE.AVAILABLE}
         onClick={() => onChange(PARTICIPANT_MODE.AVAILABLE)}
       >
@@ -28,7 +32,7 @@ export function ParticipantModeToggle({
       </button>
       <button
         type="button"
-        className={`${styles.option} ${value === PARTICIPANT_MODE.LISTENING ? styles.optionActive : ""}`}
+        className={`${styles.option} ${value === PARTICIPANT_MODE.LISTENING ? stateStyles.active : ""}`}
         aria-pressed={value === PARTICIPANT_MODE.LISTENING}
         onClick={() => onChange(PARTICIPANT_MODE.LISTENING)}
       >

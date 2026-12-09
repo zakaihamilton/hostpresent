@@ -10,6 +10,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "@/components/ui/Icons";
+import fieldStyles from "@/components/ui/TextFieldBase.module.css";
 import styles from "./CustomSelect.module.css";
 
 const VIEWPORT_PADDING = 8;
@@ -220,7 +221,7 @@ export function CustomSelect({
         id={id}
         type="button"
         role="combobox"
-        className={`${styles.trigger} ${open ? styles.triggerOpen : ""}`}
+        className={`${fieldStyles.surfaceControl} ${styles.trigger} ${open ? styles.triggerOpen : ""}`}
         aria-label={`${label}: ${selectedOption?.label ?? "Select a device"}`}
         aria-haspopup="listbox"
         aria-expanded={open}

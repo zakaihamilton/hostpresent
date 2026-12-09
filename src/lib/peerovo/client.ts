@@ -4,7 +4,7 @@ const TICKET_EXPIRY_SAFETY_MARGIN_MS = 15_000;
 const PROJECT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const RESOURCE_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
-export const PEEROVO_SIGNALING_AUTH_MODE = "project-session-peerovo-v1";
+const PEEROVO_SIGNALING_AUTH_MODE = "project-session-peerovo-v1";
 
 export class PeerovoClientError extends Error {
   reason: string;

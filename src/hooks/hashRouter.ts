@@ -118,10 +118,10 @@ function parseHash(hash) {
     };
   }
 
-  if (first === "j") {
+  if (first === "j" || first === "mj") {
     if (second && isValidJoinCode(second)) {
       return {
-        view: APP_VIEW.JOIN,
+        view: first === "j" ? APP_VIEW.JOIN : APP_VIEW.MEETING,
         role: APP_ROLE.PARTICIPANT,
         token: null,
         joinCode: normalizeJoinCode(second),
@@ -155,23 +155,6 @@ function parseHash(hash) {
     return {
       view: APP_VIEW.MEETING,
       role: APP_ROLE.HOST,
-      token: null,
-      joinCode: null,
-    };
-  }
-
-  if (first === "mj") {
-    if (second && isValidJoinCode(second)) {
-      return {
-        view: APP_VIEW.MEETING,
-        role: APP_ROLE.PARTICIPANT,
-        token: null,
-        joinCode: normalizeJoinCode(second),
-      };
-    }
-    return {
-      view: APP_VIEW.WELCOME,
-      role: APP_ROLE.PARTICIPANT,
       token: null,
       joinCode: null,
     };

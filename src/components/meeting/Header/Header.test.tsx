@@ -7,6 +7,27 @@ jest.mock("@/lib/clipboard", () => ({
   copyTextToClipboard: jest.fn(),
 }));
 
+function renderHeader(props = {}) {
+  return render(
+    <Header
+      meetingDurationSeconds={0}
+      isRecording={false}
+      isRecordingPaused={false}
+      recordingDurationSeconds={0}
+      {...props}
+    />,
+  );
+}
+
+async function openTitleEditor() {
+  const user = userEvent.setup();
+  const onSessionTitleChange = jest.fn();
+  renderHeader({ sessionTitle: "Initial Title", onSessionTitleChange });
+  await user.click(screen.getByRole("button", { name: "Initial Title" }));
+  const input = screen.getByRole("textbox", { name: "Rename meeting" });
+  return { user, input, onSessionTitleChange };
+}
+
 describe("Header", () => {
   beforeEach(() => {
     copyTextToClipboard.mockReset();
@@ -14,28 +35,14 @@ describe("Header", () => {
   });
 
   it("renders logo and meeting duration", () => {
-    render(
-      <Header
-        meetingDurationSeconds={125}
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-      />,
-    );
+    renderHeader({ meetingDurationSeconds: 125 });
 
     expect(screen.getByText("Host Present logo")).toBeInTheDocument();
     expect(screen.getByText("02:05")).toBeInTheDocument();
   });
 
   it("shows recording badge when recording", () => {
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        isRecording
-        isRecordingPaused={false}
-        recordingDurationSeconds={42}
-      />,
-    );
+    renderHeader({ isRecording: true, recordingDurationSeconds: 42 });
 
     expect(screen.getByText("Recording")).toBeInTheDocument();
     expect(screen.getByText("00:42")).toBeInTheDocument();
@@ -44,15 +51,7 @@ describe("Header", () => {
   it("copies room id to clipboard when clicked", async () => {
     const user = userEvent.setup();
 
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        roomId="ABCD-EFGH"
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-      />,
-    );
+    renderHeader({ roomId: "ABCD-EFGH" });
 
     await user.click(
       screen.getByRole("button", { name: "Copy join code ABCD-EFGH" }),
@@ -66,44 +65,14 @@ describe("Header", () => {
     const user = userEvent.setup();
     const onShowInviteLink = jest.fn();
 
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-        onShowInviteLink={onShowInviteLink}
-      />,
-    );
+    renderHeader({ onShowInviteLink });
 
     await user.click(screen.getByRole("button", { name: "Show invite link" }));
     expect(onShowInviteLink).toHaveBeenCalledTimes(1);
   });
 
   it("enters edit mode and allows renaming when onSessionTitleChange is provided", async () => {
-    const user = userEvent.setup();
-    const onSessionTitleChange = jest.fn();
-
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-        sessionTitle="Initial Title"
-        onSessionTitleChange={onSessionTitleChange}
-      />,
-    );
-
-    // Initial title rendering as a button
-    const titleBtn = screen.getByRole("button", { name: "Initial Title" });
-    expect(titleBtn).toBeInTheDocument();
-
-    // Click to enter edit mode
-    await user.click(titleBtn);
-
-    // Should render input field with current value
-    const input = screen.getByRole("textbox", { name: "Rename meeting" });
+    const { user, input, onSessionTitleChange } = await openTitleEditor();
     expect(input).toBeInTheDocument();
     expect(input.value).toBe("Initial Title");
 
@@ -115,24 +84,7 @@ describe("Header", () => {
   });
 
   it("reverts title to initial when Escape key is pressed", async () => {
-    const user = userEvent.setup();
-    const onSessionTitleChange = jest.fn();
-
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-        sessionTitle="Initial Title"
-        onSessionTitleChange={onSessionTitleChange}
-      />,
-    );
-
-    const titleBtn = screen.getByRole("button", { name: "Initial Title" });
-    await user.click(titleBtn);
-
-    const input = screen.getByRole("textbox", { name: "Rename meeting" });
+    const { user, input, onSessionTitleChange } = await openTitleEditor();
     await user.clear(input);
     await user.type(input, "Discarded Changes{Escape}");
 
@@ -145,16 +97,10 @@ describe("Header", () => {
   it("shows meeting name in a tooltip when participant clicks the logo", async () => {
     const user = userEvent.setup();
 
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-        sessionTitle="Product Sync"
-        revealTitleOnLogoClick
-      />,
-    );
+    renderHeader({
+      sessionTitle: "Product Sync",
+      revealTitleOnLogoClick: true,
+    });
 
     const logoButton = screen.getByRole("button", {
       name: "Meeting name, Product Sync",
@@ -167,16 +113,10 @@ describe("Header", () => {
   });
 
   it("shows meeting name inline for participants on wide mobile viewports", () => {
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-        sessionTitle="Product Sync"
-        revealTitleOnLogoClick
-      />,
-    );
+    renderHeader({
+      sessionTitle: "Product Sync",
+      revealTitleOnLogoClick: true,
+    });
 
     expect(screen.getByText("Product Sync")).toBeInTheDocument();
     expect(screen.getByText("Product Sync")).toHaveClass(
@@ -185,31 +125,14 @@ describe("Header", () => {
   });
 
   it("allows clearing the title to return to default", async () => {
-    const user = userEvent.setup();
-    const onSessionTitleChange = jest.fn();
-
-    render(
-      <Header
-        meetingDurationSeconds={0}
-        isRecording={false}
-        isRecordingPaused={false}
-        recordingDurationSeconds={0}
-        sessionTitle="Initial Title"
-        onSessionTitleChange={onSessionTitleChange}
-      />,
-    );
-
-    const titleBtn = screen.getByRole("button", { name: "Initial Title" });
-    await user.click(titleBtn);
-
-    const input = screen.getByRole("textbox", { name: "Rename meeting" });
+    const { user, input, onSessionTitleChange } = await openTitleEditor();
     await user.clear(input);
     await user.type(input, "{Enter}");
 
     expect(onSessionTitleChange).toHaveBeenCalledWith("");
   });
   it("disables starting another recording while saving", () => {
-    render(<Header showRecording isRecording={false} isRecordingBusy />);
+    renderHeader({ showRecording: true, isRecordingBusy: true });
     expect(
       screen.getByRole("button", { name: "Start recording" }),
     ).toBeDisabled();

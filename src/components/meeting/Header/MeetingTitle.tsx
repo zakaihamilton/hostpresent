@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import buttonStyles from "@/components/ui/IconButtonBase.module.css";
 import { Edit, Logo, X } from "@/components/ui/Icons";
+import panelStyles from "@/components/ui/PanelSurface.module.css";
 import { Tooltip } from "@/components/ui/Tooltip";
 import styles from "./MeetingTitle.module.css";
 
@@ -150,7 +152,7 @@ export function MeetingTitle({
                 <Tooltip text="Rename meeting" placement="bottom">
                   <button
                     type="button"
-                    className={styles.mobileEditButton}
+                    className={`${buttonStyles.iconButton} ${styles.mobileEditButton}`}
                     onClick={handleOpenRenamePopup}
                     aria-label="Rename meeting"
                   >
@@ -171,7 +173,7 @@ export function MeetingTitle({
             aria-hidden
           />
           <div
-            className={styles.renamePopup}
+            className={`${panelStyles.panelSurface} ${styles.renamePopup}`}
             role="dialog"
             aria-modal="true"
             aria-label="Rename meeting"

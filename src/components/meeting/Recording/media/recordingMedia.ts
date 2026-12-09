@@ -9,21 +9,23 @@ export function setStreamTracks(stream, tracks) {
   }
 }
 
-export function pickTracksForFocus({
-  focusedParticipantId,
-  videoParticipants,
-  localStream,
-  screenStream,
-}: {
+type RecordingMediaSelection = {
   focusedParticipantId?: any;
   videoParticipants?: any;
   localStream?: any;
   screenStream?: any;
-}) {
-  const participant =
-    focusedParticipantId && focusedParticipantId !== "host"
-      ? videoParticipants.find((entry) => entry.id === focusedParticipantId)
-      : null;
+};
+
+function getFocusedParticipant({
+  focusedParticipantId,
+  videoParticipants,
+}: RecordingMediaSelection) {
+  if (!focusedParticipantId || focusedParticipantId === "host") return null;
+  return videoParticipants.find((entry) => entry.id === focusedParticipantId);
+}
+
+export function pickTracksForFocus(selection: RecordingMediaSelection) {
+  const participant = getFocusedParticipant(selection);
   if (participant?.stream) {
     return {
       videoTrack:
@@ -39,7 +41,10 @@ export function pickTracksForFocus({
     };
   }
   return {
-    videoTrack: pickOutboundVideoTrack(localStream, screenStream),
+    videoTrack: pickOutboundVideoTrack(
+      selection.localStream,
+      selection.screenStream,
+    ),
     audioTrack: null,
   };
 }
@@ -49,21 +54,9 @@ function trackSignature(track) {
   return `${track.id}:${track.enabled ? "1" : "0"}`;
 }
 
-export function getRecordingMediaSignature({
-  focusedParticipantId,
-  videoParticipants,
-  localStream,
-  screenStream,
-}: {
-  focusedParticipantId?: any;
-  videoParticipants?: any;
-  localStream?: any;
-  screenStream?: any;
-}) {
-  const participant =
-    focusedParticipantId && focusedParticipantId !== "host"
-      ? videoParticipants.find((entry) => entry.id === focusedParticipantId)
-      : null;
+export function getRecordingMediaSignature(selection: RecordingMediaSelection) {
+  const { focusedParticipantId, localStream, screenStream } = selection;
+  const participant = getFocusedParticipant(selection);
   if (participant?.stream) {
     const video = participant.stream
       .getVideoTracks()

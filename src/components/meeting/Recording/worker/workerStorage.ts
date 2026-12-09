@@ -1,8 +1,12 @@
 import { BlobSource, ReadableStreamSource } from "mediabunny";
+import {
+  deleteRecordingDatabaseValue as deleteDatabaseValue,
+  RECORDING_MANIFEST_KEY as MANIFEST_KEY,
+  readRecordingDatabaseValue as readDatabaseValue,
+  storeRecordingDatabaseValue as storeDatabaseValue,
+} from "../recordingDatabase";
 
-const DB_NAME = "HPRecording";
-const STORE_NAME = "data";
-export const MANIFEST_KEY = "manifest";
+export { MANIFEST_KEY, readDatabaseValue };
 
 export interface WorkerExportOutput {
   prepare?: () => Promise<unknown>;
@@ -11,46 +15,6 @@ export interface WorkerExportOutput {
   readHeader: () => Promise<Uint8Array>;
   getChunks: () => number | undefined;
   cancel?: () => Promise<unknown>;
-}
-
-function openDB(): Promise<IDBDatabase> {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function storeDatabaseValue(key: string, value: unknown): Promise<void> {
-  const db = await openDB();
-  return new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).put(value, key);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
-
-export async function readDatabaseValue(key: string): Promise<any> {
-  const db = await openDB();
-  return new Promise<any>((resolve, reject) => {
-    const request = db
-      .transaction(STORE_NAME, "readonly")
-      .objectStore(STORE_NAME)
-      .get(key);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function deleteDatabaseValue(key: string): Promise<void> {
-  const db = await openDB();
-  return new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).delete(key);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
 }
 
 export async function updateExportCheckpoint(

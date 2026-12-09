@@ -4,7 +4,7 @@ import {
   needsOutboundAudioMix,
 } from "./outboundAudioMixer";
 
-export { destroyOutboundAudioMixer, needsOutboundAudioMix };
+export { destroyOutboundAudioMixer };
 
 export async function prepareOutboundAudioMix(localStream, screenStream) {
   if (!needsOutboundAudioMix(localStream, screenStream)) return;

@@ -26,6 +26,17 @@ function createSeekableTarget(writable) {
   );
 }
 
+async function startSingleTrackOutput(source, writable, stream) {
+  const output = new Output({
+    format: new Mp4OutputFormat(),
+    target: createSeekableTarget(writable),
+  });
+  if (stream === "video") output.addVideoTrack(source);
+  else output.addAudioTrack(source);
+  await output.start();
+  return output;
+}
+
 /**
  * Keeps the recording worker independent of a particular MP4 muxer. The
  * target is seekable OPFS output, so Mediabunny can write a real MP4 without
@@ -42,11 +53,7 @@ export async function createMp4TrackMuxer({
     stream === "video"
       ? new EncodedVideoPacketSource("avc")
       : new EncodedAudioPacketSource("aac");
-  const target = createSeekableTarget(writable);
-  const output = new Output({ format: new Mp4OutputFormat(), target });
-  if (stream === "video") output.addVideoTrack(source);
-  else output.addAudioTrack(source);
-  await output.start();
+  const output = await startSingleTrackOutput(source, writable, stream);
 
   return {
     add(chunk, meta, timestampOffset = 0) {
@@ -81,13 +88,7 @@ export async function createMp4SampleMuxer({
     stream === "video"
       ? new VideoSampleSource({ codec: "avc", bitrate: 2_500_000 })
       : new AudioSampleSource({ codec: "aac", bitrate: 128_000 });
-  const output = new Output({
-    format: new Mp4OutputFormat(),
-    target: createSeekableTarget(writable),
-  });
-  if (stream === "video") output.addVideoTrack(source);
-  else output.addAudioTrack(source);
-  await output.start();
+  const output = await startSingleTrackOutput(source, writable, stream);
 
   return {
     add(sample) {
@@ -120,13 +121,7 @@ export async function createMp4EncodedMuxer({
     stream === "video"
       ? new EncodedVideoPacketSource("avc")
       : new EncodedAudioPacketSource("aac");
-  const output = new Output({
-    format: new Mp4OutputFormat(),
-    target: createSeekableTarget(writable),
-  });
-  if (stream === "video") output.addVideoTrack(source);
-  else output.addAudioTrack(source);
-  await output.start();
+  const output = await startSingleTrackOutput(source, writable, stream);
 
   let needsDecoderConfig = true;
   return {

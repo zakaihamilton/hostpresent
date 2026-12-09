@@ -1,55 +1,5 @@
-.slot {
-  flex-shrink: 0;
-  overflow: hidden;
-  width: 320px;
-  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.slotFlex {
-  width: auto;
-  flex: 1;
-  min-height: 0;
-}
-
-.slotClosed {
-  width: 0;
-  pointer-events: none;
-}
-
-.sidebar {
-  width: 320px;
-  height: 100%;
-  background: var(--bg-panel);
-  border-left: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  box-shadow: -8px 0 24px rgba(15, 23, 42, 0.06);
-  transform: translateX(0);
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.slotClosed .sidebar {
-  transform: translateX(100%);
-  border-left-color: transparent;
-  box-shadow: none;
-}
-
-.slotFlex .sidebar {
-  width: auto;
-  border-left: none;
-  box-shadow: none;
-}
-
 .header {
-  padding: 1.25rem 1rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-  font-weight: 600;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   gap: 0.75rem;
-  font-size: 0.875rem;
-  flex-shrink: 0;
 }
 
 .headerCopy {
@@ -89,28 +39,9 @@
   flex-shrink: 0;
 }
 
-.closeButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-hover);
-  color: var(--text-muted);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
 .closeButton:hover {
   background: var(--btn-hover);
   color: var(--text-main);
-}
-
-.closeButton:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
 }
 
 .bulkActions {
@@ -120,16 +51,6 @@
 }
 
 .bulkBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-hover);
-  color: var(--text-muted);
-  cursor: pointer;
   transition:
     background 0.2s ease,
     color 0.2s ease,
@@ -176,11 +97,4 @@
   color: var(--text-muted);
   text-transform: uppercase;
   margin-top: 1rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slot,
-  .sidebar {
-    transition: none;
-  }
 }

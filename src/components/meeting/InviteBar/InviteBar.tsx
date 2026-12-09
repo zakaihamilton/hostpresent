@@ -2,6 +2,7 @@
 
 import { memo, useCallback, useEffect, useId, useRef, useState } from "react";
 import { X } from "@/components/ui/Icons";
+import modalStyles from "@/components/ui/ModalSurface.module.css";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { copyTextToClipboard } from "@/lib/clipboard";
 import styles from "./InviteBar.module.css";
@@ -68,10 +69,10 @@ export const InviteBar = memo(function InviteBar({
     .join(" ");
 
   return (
-    <div className={styles.backdrop}>
+    <div className={`${modalStyles.backdrop} ${styles.backdropAnimated}`}>
       <button
         type="button"
-        className={styles.backdropDismiss}
+        className={modalStyles.backdropDismiss}
         onClick={onDismiss}
         aria-label="Close invite dialog"
       />
@@ -79,7 +80,7 @@ export const InviteBar = memo(function InviteBar({
         role="dialog"
         aria-modal="true"
         aria-labelledby={dialogId}
-        className={styles.dialog}
+        className={`${modalStyles.dialog} ${styles.dialog}`}
       >
         <div className={styles.header}>
           <h2 id={dialogId} className={styles.title}>

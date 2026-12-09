@@ -1,56 +1,23 @@
 import { formatJoinCode, normalizeJoinCode } from "@/lib/room/joinCodeFormat";
-import { dedupeRoomsByJoinCode } from "@/lib/settings/recentRoomDedup";
+import {
+  findRoomByJoinCode,
+  getActiveRoomFromHistory,
+  readRoomHistory,
+  trimRoomHistory,
+  writeRoomHistory,
+} from "@/lib/settings/roomHistoryStorage";
 
 const STORAGE_KEY = "hostpresent.participantRooms.v2";
-const MAX_RECENT_ROOMS = 10;
-
-const EMPTY_SETTINGS = {
-  activeParticipantToken: null,
-  rooms: [],
-};
-
 function readRaw() {
-  if (typeof window === "undefined") return EMPTY_SETTINGS;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY_SETTINGS;
-    const parsed = JSON.parse(raw);
-    return {
-      activeParticipantToken: parsed.activeParticipantToken ?? null,
-      rooms: Array.isArray(parsed.rooms) ? parsed.rooms : [],
-    };
-  } catch {
-    return EMPTY_SETTINGS;
-  }
+  return readRoomHistory(STORAGE_KEY, "activeParticipantToken");
 }
 
 function writeRaw(settings) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-  } catch {
-    // ignore storage failures
-  }
-}
-
-function sortByRecent(a, b) {
-  const aTime = a.lastJoinedAt ?? a.createdAt ?? 0;
-  const bTime = b.lastJoinedAt ?? b.createdAt ?? 0;
-  return bTime - aTime;
-}
-
-function getRecentTime(room) {
-  return room.lastJoinedAt ?? room.createdAt ?? 0;
+  writeRoomHistory(STORAGE_KEY, settings);
 }
 
 function trimRecentRooms(rooms) {
-  let nextRooms = dedupeRoomsByJoinCode(rooms, getRecentTime).sort(
-    sortByRecent,
-  );
-  if (nextRooms.length > MAX_RECENT_ROOMS) {
-    nextRooms = nextRooms.slice(0, MAX_RECENT_ROOMS);
-  }
-  return nextRooms;
+  return trimRoomHistory(rooms, "lastJoinedAt");
 }
 
 export function listParticipantRooms() {
@@ -128,16 +95,6 @@ export function touchParticipantRoom(participantToken) {
   });
 }
 
-export function getActiveParticipantRoom() {
-  const current = readRaw();
-  if (!current.activeParticipantToken) return null;
-  return (
-    current.rooms.find(
-      (room) => room.participantToken === current.activeParticipantToken,
-    ) ?? null
-  );
-}
-
 export function getParticipantRoomByToken(participantToken) {
   const current = readRaw();
   return (
@@ -146,15 +103,16 @@ export function getParticipantRoomByToken(participantToken) {
   );
 }
 
-export function getParticipantRoomByJoinCode(joinCode) {
-  const normalized = normalizeJoinCode(joinCode);
-  if (!normalized) return null;
-  const matches = readRaw().rooms.filter(
-    (room) => normalizeJoinCode(room.joinCode ?? "") === normalized,
+export function getActiveParticipantRoom() {
+  return getActiveRoomFromHistory(
+    readRaw(),
+    "activeParticipantToken",
+    "participantToken",
   );
-  if (matches.length === 0) return null;
-  if (matches.length === 1) return matches[0];
-  return [...matches].sort(sortByRecent)[0];
+}
+
+export function getParticipantRoomByJoinCode(joinCode) {
+  return findRoomByJoinCode(readRaw().rooms, joinCode, "lastJoinedAt");
 }
 
 export function removeParticipantRoomByToken(participantToken) {

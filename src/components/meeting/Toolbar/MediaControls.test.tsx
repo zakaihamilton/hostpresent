@@ -43,6 +43,18 @@ const builtInSpeaker = {
   label: "Built-in Speakers",
 };
 
+function renderMediaControls(props = {}) {
+  return render(
+    <MediaControls
+      isAudioMuted={false}
+      isVideoMuted={false}
+      onToggleAudio={() => {}}
+      onToggleVideo={() => {}}
+      {...props}
+    />,
+  );
+}
+
 describe("MediaControls", () => {
   let audioContextMock = null;
 
@@ -110,23 +122,17 @@ describe("MediaControls", () => {
   it("opens device menu and separates microphone, output, and camera settings", async () => {
     const user = userEvent.setup();
 
-    render(
-      <MediaControls
-        isAudioMuted={false}
-        isVideoMuted={false}
-        onToggleAudio={() => {}}
-        onToggleVideo={() => {}}
-        availableMicrophones={[builtInMic, externalMic]}
-        selectedMicrophone="builtin-mic-id"
-        onMicrophoneChange={() => {}}
-        availableSpeakers={[builtInSpeaker]}
-        selectedSpeaker="builtin-speaker-id"
-        onSpeakerChange={() => {}}
-        availableCameras={[frontCamera, backCamera]}
-        selectedCamera="front-camera-id"
-        onCameraChange={() => {}}
-      />,
-    );
+    renderMediaControls({
+      availableMicrophones: [builtInMic, externalMic],
+      selectedMicrophone: "builtin-mic-id",
+      onMicrophoneChange: () => {},
+      availableSpeakers: [builtInSpeaker],
+      selectedSpeaker: "builtin-speaker-id",
+      onSpeakerChange: () => {},
+      availableCameras: [frontCamera, backCamera],
+      selectedCamera: "front-camera-id",
+      onCameraChange: () => {},
+    });
 
     await user.click(getDeviceMenuChevron());
     expect(screen.getByRole("dialog")).toBeInTheDocument();
@@ -193,20 +199,14 @@ describe("MediaControls", () => {
     const user = userEvent.setup();
     const onMicrophoneChange = jest.fn();
 
-    render(
-      <MediaControls
-        isAudioMuted={false}
-        isVideoMuted={false}
-        onToggleAudio={() => {}}
-        onToggleVideo={() => {}}
-        availableMicrophones={[builtInMic, externalMic]}
-        selectedMicrophone="builtin-mic-id"
-        onMicrophoneChange={onMicrophoneChange}
-        availableCameras={[frontCamera, backCamera]}
-        selectedCamera="front-camera-id"
-        onCameraChange={() => {}}
-      />,
-    );
+    renderMediaControls({
+      availableMicrophones: [builtInMic, externalMic],
+      selectedMicrophone: "builtin-mic-id",
+      onMicrophoneChange,
+      availableCameras: [frontCamera, backCamera],
+      selectedCamera: "front-camera-id",
+      onCameraChange: () => {},
+    });
 
     await user.click(getDeviceMenuChevron());
     await user.click(

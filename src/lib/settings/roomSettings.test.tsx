@@ -1,7 +1,10 @@
 import {
+  clearActiveRoom,
   clearHostRooms,
+  getActiveRoom,
   getRoomByJoinCode,
   listHostRooms,
+  loadRoomSettings,
   saveRoom,
   touchHostRoom,
 } from "./roomSettings";
@@ -92,5 +95,17 @@ describe("roomSettings", () => {
 
     expect(listHostRooms()).toHaveLength(1);
     expect(listHostRooms()[0].hostToken).toBe("token-old");
+  });
+
+  it("loads room settings and clears the active host token", () => {
+    saveRoom({ roomId: "room-1", hostToken: "token-active" });
+
+    expect(loadRoomSettings().rooms).toHaveLength(1);
+    expect(getActiveRoom()?.hostToken).toBe("token-active");
+
+    clearActiveRoom();
+
+    expect(getActiveRoom()).toBeNull();
+    expect(listHostRooms()).toHaveLength(1);
   });
 });

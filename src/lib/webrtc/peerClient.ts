@@ -24,7 +24,7 @@ export const SIGNALING_ERROR = {
 export const HOST_SIGNING_REACHABILITY_HINT =
   "[E013] The browser could not connect to the signaling server. Your connection might be blocked by a strict firewall (like school/campus Wi-Fi), a VPN, or an ad-blocker. Try disabling VPNs/extensions, switching to a mobile hotspot, or opening in an Incognito window.";
 
-export const PARTICIPANT_REACHABILITY_HINT =
+const PARTICIPANT_REACHABILITY_HINT =
   "[E014] Unable to connect to the meeting. Ask the host to join first. If the host is already in the room, your connection might be blocked by a strict firewall (like school/campus Wi-Fi), a VPN, or an ad-blocker. Try disabling VPNs/extensions, switching to a mobile hotspot, or opening in an Incognito window.";
 
 export function getSignalingConfigHint() {

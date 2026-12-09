@@ -19,27 +19,20 @@ const completeFiles = (id) => ({
   ],
 });
 
+const segment = (id) => ({
+  id,
+  videoStartIndex: id,
+  videoEndIndex: id + 1,
+  audioStartIndex: id,
+  audioEndIndex: id + 1,
+});
+
 describe("hasCompleteDirectSegmentExport", () => {
   it("uses direct exports when every recorded segment has both tracks", () => {
     expect(
       hasCompleteDirectSegmentExport(
         createManifest({
-          segments: [
-            {
-              id: 0,
-              videoStartIndex: 0,
-              videoEndIndex: 1,
-              audioStartIndex: 0,
-              audioEndIndex: 1,
-            },
-            {
-              id: 1,
-              videoStartIndex: 1,
-              videoEndIndex: 2,
-              audioStartIndex: 1,
-              audioEndIndex: 2,
-            },
-          ],
+          segments: [segment(0), segment(1)],
           exports: [completeFiles(0), completeFiles(1)],
         }),
       ),
@@ -50,22 +43,7 @@ describe("hasCompleteDirectSegmentExport", () => {
     expect(
       hasCompleteDirectSegmentExport(
         createManifest({
-          segments: [
-            {
-              id: 0,
-              videoStartIndex: 0,
-              videoEndIndex: 1,
-              audioStartIndex: 0,
-              audioEndIndex: 1,
-            },
-            {
-              id: 1,
-              videoStartIndex: 1,
-              videoEndIndex: 2,
-              audioStartIndex: 1,
-              audioEndIndex: 2,
-            },
-          ],
+          segments: [segment(0), segment(1)],
           exports: [completeFiles(1)],
         }),
       ),
@@ -76,15 +54,7 @@ describe("hasCompleteDirectSegmentExport", () => {
     expect(
       hasCompleteDirectSegmentExport(
         createManifest({
-          segments: [
-            {
-              id: 0,
-              videoStartIndex: 0,
-              videoEndIndex: 1,
-              audioStartIndex: 0,
-              audioEndIndex: 1,
-            },
-          ],
+          segments: [segment(0)],
           exports: [
             { id: 0, files: [{ stream: "video", path: "exports/video.mp4" }] },
           ],

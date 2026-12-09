@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useState } from "react";
+import spinnerStyles from "@/components/ui/Spinner.module.css";
 import { fetchIceServers } from "@/lib/webrtc/signalingConfig";
 import { IceConfigProvider } from "./IceConfigContext";
 import styles from "./PeerStreamConnection.module.css";
@@ -66,7 +67,7 @@ export function PeerStreamConnection({
     return (
       <div className={styles.root} aria-live="polite">
         <div className={styles.loading}>
-          <div className={styles.spinner} aria-hidden />
+          <div className={spinnerStyles.spinner} aria-hidden />
           <p className={styles.message}>Securing streaming paths...</p>
         </div>
       </div>

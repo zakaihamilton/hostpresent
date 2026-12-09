@@ -6,7 +6,7 @@ import { ROOM_ROLE, type RoomRole } from "./roles";
 // remains the durable, stateless participant credential; a leaked token
 // therefore has a bounded useful lifetime.
 export const ROOM_TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7;
-export const ROOM_TOKEN_SECRET_MIN_BYTES = 32;
+const ROOM_TOKEN_SECRET_MIN_BYTES = 32;
 
 export { ROOM_ROLE } from "./roles";
 

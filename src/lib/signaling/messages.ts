@@ -30,11 +30,6 @@ type SignalingMessageType =
 export type ParticipantMode = "available" | "listening";
 export type ParticipantType = "audio" | "video";
 
-interface RoomEnvelope {
-  roomId?: string;
-  token?: string;
-}
-
 export interface SignalingMessage {
   type: SignalingMessageType;
   timestamp?: number;
@@ -78,7 +73,7 @@ export type ChatMessage =
       timestamp: number;
     });
 
-export const CHAT_MESSAGE_MAX_LENGTH = 500;
+const CHAT_MESSAGE_MAX_LENGTH = 500;
 const MAX_CHAT_RECIPIENT_ID_LENGTH = 128;
 const MAX_DATE_TIMESTAMP = 8_640_000_000_000_000;
 
@@ -454,15 +449,4 @@ export function isChatMessage(message: unknown): message is ChatMessage {
   }
 
   return true;
-}
-
-export function withRoomEnvelope(
-  message: SignalingMessage,
-  { roomId, token }: RoomEnvelope,
-) {
-  return {
-    ...message,
-    roomId,
-    token,
-  };
 }

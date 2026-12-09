@@ -21,15 +21,6 @@
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
 }
 
-.spinner {
-  width: 2rem;
-  height: 2rem;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
 .message {
   margin: 0;
   font-size: 0.9375rem;
@@ -49,17 +40,4 @@
   font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--text-muted);
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation: none;
-    border-top-color: var(--primary);
-  }
 }

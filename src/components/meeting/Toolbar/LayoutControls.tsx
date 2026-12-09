@@ -1,10 +1,8 @@
 import { Chat, Gallery, Pip, Users } from "@/components/ui/Icons";
 import { Tooltip } from "@/components/ui/Tooltip";
+import stateStyles from "../ParticipantModeState.module.css";
 import styles from "./LayoutControls.module.css";
-
-function btnClass(...classes) {
-  return [styles.btn, ...classes.filter(Boolean)].join(" ");
-}
+import { toolbarButtonClass } from "./toolbarButtonClass";
 
 export function LayoutControls({
   isGalleryVisible,
@@ -36,7 +34,11 @@ export function LayoutControls({
       >
         <button
           type="button"
-          className={btnClass(isGalleryVisible && styles.btnActive)}
+          className={toolbarButtonClass(
+            "outlined",
+            styles.btn,
+            isGalleryVisible && stateStyles.active,
+          )}
           onClick={onToggleGallery}
           aria-label={
             isGalleryVisible ? "Hide video gallery" : "Show video gallery"
@@ -51,7 +53,11 @@ export function LayoutControls({
       >
         <button
           type="button"
-          className={btnClass(isSidebarVisible && styles.btnActive)}
+          className={toolbarButtonClass(
+            "outlined",
+            styles.btn,
+            isSidebarVisible && stateStyles.active,
+          )}
           onClick={onToggleSidebar}
           aria-label={
             isSidebarVisible ? "Hide participants" : "Show participants"
@@ -67,7 +73,11 @@ export function LayoutControls({
       <Tooltip text={isChatVisible ? "Hide Chat" : "Show Chat"}>
         <button
           type="button"
-          className={btnClass(isChatVisible && styles.btnActive)}
+          className={toolbarButtonClass(
+            "outlined",
+            styles.btn,
+            isChatVisible && stateStyles.active,
+          )}
           onClick={onToggleChat}
           aria-label={isChatVisible ? "Hide chat" : "Show chat"}
         >
@@ -81,7 +91,11 @@ export function LayoutControls({
       <Tooltip text={isPipVisible ? "Hide Self-View" : "Show Self-View"}>
         <button
           type="button"
-          className={btnClass(isPipVisible && styles.btnActive)}
+          className={toolbarButtonClass(
+            "outlined",
+            styles.btn,
+            isPipVisible && stateStyles.active,
+          )}
           onClick={onTogglePip}
           aria-label={isPipVisible ? "Hide self-view" : "Show self-view"}
         >

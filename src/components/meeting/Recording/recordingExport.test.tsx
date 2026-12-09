@@ -10,6 +10,30 @@ const originalServiceWorker = navigator.serviceWorker;
 const originalStorage = navigator.storage;
 const OriginalMessageChannel = global.MessageChannel;
 
+function installDownloadHarness() {
+  let channel = null;
+  global.MessageChannel = class MessageChannel {
+    constructor() {
+      channel = this;
+      this.port1 = { close: jest.fn(), onmessage: null };
+      this.port2 = {};
+    }
+  };
+  const postMessage = jest.fn((data) => {
+    channel.port1.onmessage({
+      data: { type: "recording-download-ready", id: data.id },
+    });
+  });
+  Object.defineProperty(navigator, "serviceWorker", {
+    configurable: true,
+    value: { controller: { postMessage } },
+  });
+  const click = jest
+    .spyOn(HTMLAnchorElement.prototype, "click")
+    .mockImplementation(() => {});
+  return { postMessage, click };
+}
+
 afterEach(() => {
   delete window.showDirectoryPicker;
   Object.defineProperty(navigator, "serviceWorker", {
@@ -53,26 +77,7 @@ describe("downloadRecordingStream", () => {
   });
 
   it("hands the stream to the service worker before triggering its download URL", async () => {
-    let channel = null;
-    global.MessageChannel = class MessageChannel {
-      constructor() {
-        channel = this;
-        this.port1 = { close: jest.fn(), onmessage: null };
-        this.port2 = {};
-      }
-    };
-    const postMessage = jest.fn((data) => {
-      channel.port1.onmessage({
-        data: { type: "recording-download-ready", id: data.id },
-      });
-    });
-    Object.defineProperty(navigator, "serviceWorker", {
-      configurable: true,
-      value: { controller: { postMessage } },
-    });
-    const click = jest
-      .spyOn(HTMLAnchorElement.prototype, "click")
-      .mockImplementation(() => {});
+    const { postMessage, click } = installDownloadHarness();
 
     await expect(downloadRecordingStream({}, "recording.mp4")).resolves.toBe(
       true,
@@ -90,26 +95,7 @@ describe("downloadRecordingStream", () => {
   });
 
   it("asks the service worker to read IndexedDB output by descriptor", async () => {
-    let channel = null;
-    global.MessageChannel = class MessageChannel {
-      constructor() {
-        channel = this;
-        this.port1 = { close: jest.fn(), onmessage: null };
-        this.port2 = {};
-      }
-    };
-    const postMessage = jest.fn((data) => {
-      channel.port1.onmessage({
-        data: { type: "recording-download-ready", id: data.id },
-      });
-    });
-    Object.defineProperty(navigator, "serviceWorker", {
-      configurable: true,
-      value: { controller: { postMessage } },
-    });
-    const click = jest
-      .spyOn(HTMLAnchorElement.prototype, "click")
-      .mockImplementation(() => {});
+    const { postMessage, click } = installDownloadHarness();
 
     await expect(
       downloadIndexedDbRecording({

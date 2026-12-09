@@ -14,27 +14,6 @@ export function buildParticipantInviteLink(joinCode) {
   return `${origin}/#/j/${formatted}`;
 }
 
-export function extractJoinCodeFromInput(value) {
-  const trimmed = value.trim();
-  if (!trimmed) return "";
-
-  const patterns = [/#\/j\/([^/?#\s]+)/, /\/j\/([^/?#\s]+)/];
-
-  for (const pattern of patterns) {
-    const match = trimmed.match(pattern);
-    if (match && isValidJoinCode(match[1])) {
-      return normalizeJoinCode(match[1]);
-    }
-  }
-
-  const bareCode = trimmed.replace(/\s+/g, "");
-  if (isValidJoinCode(bareCode)) {
-    return normalizeJoinCode(bareCode);
-  }
-
-  return "";
-}
-
 export function normalizeRoomIdInput(value) {
   return normalizeJoinCode(value);
 }

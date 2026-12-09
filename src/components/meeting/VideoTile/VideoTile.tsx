@@ -2,6 +2,7 @@ import { memo } from "react";
 import { VideoPlayer } from "@/components/meeting/VideoPlayer";
 import { Focus } from "@/components/ui/Icons";
 import { Tooltip } from "@/components/ui/Tooltip";
+import connectionStyles from "../ConnectionStatusDot.module.css";
 import styles from "./VideoTile.module.css";
 
 export const VideoTile = memo(function VideoTile({
@@ -93,7 +94,7 @@ export const VideoTile = memo(function VideoTile({
       <div className={styles.overlay}>
         {connectionStatus && (
           <span
-            className={`${styles.connectionDot} ${styles[`connectionDot_${connectionStatus}`]}`}
+            className={`${connectionStyles.dot} ${connectionStyles[connectionStatus] ?? ""}`}
             title={`Connection status: ${connectionStatus}`}
           />
         )}

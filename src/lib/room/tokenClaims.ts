@@ -9,7 +9,7 @@ function fromBase64Url(value) {
   return new TextDecoder().decode(bytes);
 }
 
-export function readRoomTokenClaims(token) {
+function readRoomTokenClaims(token) {
   if (!token || typeof token !== "string" || !token.includes(".")) {
     return null;
   }

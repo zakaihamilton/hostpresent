@@ -1,8 +1,11 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import buttonStyles from "@/components/ui/IconButtonBase.module.css";
 import { Chat as ChatIcon, Download, Send, X } from "@/components/ui/Icons";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { buildRecordingFilename } from "@/lib/recordingFilename";
 import responsiveStyles from "../ResponsiveSidebar.module.css";
+import sidebarStyles from "../SidebarFrame.module.css";
+import headerStyles from "../SidebarHeader.module.css";
 import { ChatMessages } from "./ChatMessages";
 import styles from "./ChatPanel.module.css";
 import { formatTime } from "./formatTime";
@@ -87,21 +90,25 @@ export const ChatPanel = memo(function ChatPanel({
   return (
     <div
       className={[
-        styles.slot,
+        sidebarStyles.slot,
         responsiveStyles.mobileSlot,
         responsiveStyles.mobileSlotMargin,
-        !visible && styles.slotClosed,
+        !visible && sidebarStyles.slotClosed,
         !visible && responsiveStyles.mobileClosedSlot,
         !visible && responsiveStyles.mobileClosedSlotTransition,
         !visible && responsiveStyles.mobileClosedSlotHidden,
-        flex && styles.slotFlex,
+        flex && sidebarStyles.slotFlex,
       ]
         .filter(Boolean)
         .join(" ")}
       aria-hidden={!visible}
     >
-      <aside className={`${styles.panel} ${responsiveStyles.mobilePanel}`}>
-        <div className={`${styles.header} ${responsiveStyles.mobileHeader}`}>
+      <aside
+        className={`${sidebarStyles.panel} ${styles.panelTheme} ${responsiveStyles.mobilePanel}`}
+      >
+        <div
+          className={`${headerStyles.header} ${responsiveStyles.mobileHeader}`}
+        >
           <div className={styles.headerTitle}>
             <ChatIcon size={18} />
             <span>Chat</span>
@@ -111,7 +118,7 @@ export const ChatPanel = memo(function ChatPanel({
               <Tooltip text="Save chat" placement="left">
                 <button
                   type="button"
-                  className={styles.downloadButton}
+                  className={`${buttonStyles.iconButton} ${buttonStyles.focusRing} ${sidebarStyles.iconButton} ${styles.downloadButton}`}
                   onClick={handleDownloadChat}
                   aria-label="Save chat"
                 >
@@ -123,7 +130,7 @@ export const ChatPanel = memo(function ChatPanel({
               <Tooltip text="Close chat" placement="left">
                 <button
                   type="button"
-                  className={`${styles.closeButton} ${responsiveStyles.mobileCloseButton}`}
+                  className={`${buttonStyles.iconButton} ${buttonStyles.focusRing} ${sidebarStyles.iconButton} ${styles.closeButton} ${responsiveStyles.mobileCloseButton}`}
                   onClick={onClose}
                   aria-label="Close chat"
                 >

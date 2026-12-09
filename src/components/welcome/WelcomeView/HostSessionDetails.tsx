@@ -1,4 +1,5 @@
 import { DisplayNameField } from "@/components/ui/DisplayNameField";
+import fieldStyles from "@/components/ui/TextFieldBase.module.css";
 import hs from "./WelcomeHostPanel.module.css";
 import shared from "./WelcomeShared.module.css";
 
@@ -21,7 +22,7 @@ export function HostSessionDetails({
         </label>
         <input
           id="session-title"
-          className={hs.titleInput}
+          className={`${fieldStyles.surfaceControl} ${fieldStyles.textField} ${hs.titleInput}`}
           value={sessionTitle}
           onChange={(e) => handleSessionTitleChange(e.target.value)}
           placeholder="e.g. Weekly Standup"

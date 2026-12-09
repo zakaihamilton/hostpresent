@@ -1,3 +1,5 @@
+import fieldStyles from "@/components/ui/TextFieldBase.module.css";
+import hiddenStyles from "@/components/ui/VisuallyHidden.module.css";
 import { JoinCodeBoxes } from "./JoinCodeBoxes";
 import hs from "./WelcomeHostPanel.module.css";
 import shared from "./WelcomeShared.module.css";
@@ -23,7 +25,7 @@ export function HostRoomSharing({
     <>
       {/* Hidden tabs kept for accessibility/test suite compatibility */}
       <div
-        className={shared.visuallyHidden}
+        className={hiddenStyles.visuallyHidden}
         role="tablist"
         aria-label="Sharing options"
       >
@@ -56,7 +58,7 @@ export function HostRoomSharing({
             <div className={shared.directActionRow}>
               <input
                 id="invite-link"
-                className={shared.linkInput}
+                className={`${fieldStyles.surfaceControl} ${fieldStyles.textField} ${shared.linkInput}`}
                 readOnly
                 value={inviteLink}
                 onFocus={(event) => event.currentTarget.select()}

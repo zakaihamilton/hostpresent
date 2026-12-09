@@ -14,18 +14,21 @@ function installWorker() {
   return instances;
 }
 
+async function startBridge() {
+  const workers = installWorker();
+  const bridgePromise = createFfmpegBridge();
+  const worker = workers[0];
+  worker.onmessage({ data: { id: 0, result: undefined } });
+  return { bridge: await bridgePromise, worker };
+}
+
 afterEach(() => {
   global.Worker = OriginalWorker;
 });
 
 describe("createFfmpegBridge", () => {
   it("rejects pending work when export cancellation terminates the runtime", async () => {
-    const workers = installWorker();
-    const bridgePromise = createFfmpegBridge();
-    const worker = workers[0];
-
-    worker.onmessage({ data: { id: 0, result: undefined } });
-    const bridge = await bridgePromise;
+    const { bridge, worker } = await startBridge();
     const running = bridge.exec(["-version"]);
 
     bridge.terminate();
@@ -35,12 +38,7 @@ describe("createFfmpegBridge", () => {
   });
 
   it("rejects calls made after termination without posting to the worker", async () => {
-    const workers = installWorker();
-    const bridgePromise = createFfmpegBridge();
-    const worker = workers[0];
-
-    worker.onmessage({ data: { id: 0, result: undefined } });
-    const bridge = await bridgePromise;
+    const { bridge, worker } = await startBridge();
     bridge.terminate();
 
     await expect(bridge.exec(["-version"])).rejects.toThrow(

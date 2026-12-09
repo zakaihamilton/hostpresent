@@ -14,25 +14,29 @@ jest.mock("@/components/meeting/VideoTile", () => ({
   ),
 }));
 
+function renderRemoteGallery(visible) {
+  return render(
+    <VideoGallery
+      visible={visible}
+      screenStream={null}
+      localStream={createMediaStream()}
+      participants={[
+        {
+          id: "p1",
+          name: "Alex",
+          avatarColor: "#000",
+          isAudioMuted: false,
+          isVideoMuted: false,
+        },
+      ]}
+      isAudioMuted={false}
+    />,
+  );
+}
+
 describe("VideoGallery", () => {
   it("renders participant tiles when visible", () => {
-    render(
-      <VideoGallery
-        visible
-        screenStream={null}
-        localStream={createMediaStream()}
-        participants={[
-          {
-            id: "p1",
-            name: "Alex",
-            avatarColor: "#000",
-            isAudioMuted: false,
-            isVideoMuted: false,
-          },
-        ]}
-        isAudioMuted={false}
-      />,
-    );
+    renderRemoteGallery(true);
 
     const tiles = screen.getAllByTestId("video-tile");
     expect(tiles).toHaveLength(2);
@@ -40,23 +44,7 @@ describe("VideoGallery", () => {
   });
 
   it("keeps streams mounted when gallery is hidden", () => {
-    render(
-      <VideoGallery
-        visible={false}
-        screenStream={null}
-        localStream={createMediaStream()}
-        participants={[
-          {
-            id: "p1",
-            name: "Alex",
-            avatarColor: "#000",
-            isAudioMuted: false,
-            isVideoMuted: false,
-          },
-        ]}
-        isAudioMuted={false}
-      />,
-    );
+    renderRemoteGallery(false);
 
     const tiles = screen.getAllByTestId("video-tile");
     expect(tiles).toHaveLength(2);

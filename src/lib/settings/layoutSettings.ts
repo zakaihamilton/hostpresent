@@ -1,7 +1,6 @@
 const GALLERY_KEY = "hostpresent.isGalleryVisible";
 const SIDEBAR_KEY = "hostpresent.isSidebarVisible";
 const CHAT_KEY = "hostpresent.isChatVisible";
-const PIP_KEY = "hostpresent.isPipVisible";
 
 function loadBool(key) {
   if (typeof window === "undefined") return false;
@@ -44,12 +43,4 @@ export function loadChatVisible() {
 
 export function saveChatVisible(value) {
   saveBool(CHAT_KEY, value);
-}
-
-export function loadPipVisible() {
-  return loadBool(PIP_KEY);
-}
-
-export function savePipVisible(value) {
-  saveBool(PIP_KEY, value);
 }

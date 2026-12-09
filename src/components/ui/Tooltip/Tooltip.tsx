@@ -22,56 +22,25 @@ function clamp(value, min, max) {
 }
 
 function computePosition(anchorRect, tooltipRect, placement) {
-  if (placement === "left") {
-    const top = clamp(
-      anchorRect.top + anchorRect.height / 2 - tooltipRect.height / 2,
-      VIEWPORT_PADDING,
-      window.innerHeight - tooltipRect.height - VIEWPORT_PADDING,
-    );
-    const left = clamp(
-      anchorRect.left - GAP - tooltipRect.width,
-      VIEWPORT_PADDING,
-      window.innerWidth - tooltipRect.width - VIEWPORT_PADDING,
-    );
-    return { top, left };
-  }
+  const isVertical = placement === "left" || placement === "right";
+  const requestedTop = isVertical
+    ? anchorRect.top + anchorRect.height / 2 - tooltipRect.height / 2
+    : placement === "bottom"
+      ? anchorRect.bottom + GAP
+      : anchorRect.top - GAP - tooltipRect.height;
+  const requestedLeft = isVertical
+    ? placement === "left"
+      ? anchorRect.left - GAP - tooltipRect.width
+      : anchorRect.right + GAP
+    : anchorRect.left + anchorRect.width / 2 - tooltipRect.width / 2;
 
-  if (placement === "right") {
-    const top = clamp(
-      anchorRect.top + anchorRect.height / 2 - tooltipRect.height / 2,
-      VIEWPORT_PADDING,
-      window.innerHeight - tooltipRect.height - VIEWPORT_PADDING,
-    );
-    const left = clamp(
-      anchorRect.right + GAP,
-      VIEWPORT_PADDING,
-      window.innerWidth - tooltipRect.width - VIEWPORT_PADDING,
-    );
-    return { top, left };
-  }
-
-  if (placement === "bottom") {
-    const top = clamp(
-      anchorRect.bottom + GAP,
-      VIEWPORT_PADDING,
-      window.innerHeight - tooltipRect.height - VIEWPORT_PADDING,
-    );
-    const left = clamp(
-      anchorRect.left + anchorRect.width / 2 - tooltipRect.width / 2,
-      VIEWPORT_PADDING,
-      window.innerWidth - tooltipRect.width - VIEWPORT_PADDING,
-    );
-    return { top, left };
-  }
-
-  // Fallback for "top"
   const top = clamp(
-    anchorRect.top - GAP - tooltipRect.height,
+    requestedTop,
     VIEWPORT_PADDING,
     window.innerHeight - tooltipRect.height - VIEWPORT_PADDING,
   );
   const left = clamp(
-    anchorRect.left + anchorRect.width / 2 - tooltipRect.width / 2,
+    requestedLeft,
     VIEWPORT_PADDING,
     window.innerWidth - tooltipRect.width - VIEWPORT_PADDING,
   );

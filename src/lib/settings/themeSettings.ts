@@ -5,7 +5,7 @@ export const THEME = {
 
 export const STORAGE_KEY = "hostpresent.theme";
 
-export function resolveSystemTheme() {
+function resolveSystemTheme() {
   if (typeof window === "undefined") return THEME.LIGHT;
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? THEME.DARK

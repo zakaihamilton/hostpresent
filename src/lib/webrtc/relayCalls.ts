@@ -1,4 +1,4 @@
-export const relayCallKey = (viewerId, sourceId) => `${viewerId}:${sourceId}`;
+const relayCallKey = (viewerId, sourceId) => `${viewerId}:${sourceId}`;
 
 export function closeRelayCallsForViewer(relayCalls, viewerId) {
   for (const [key, call] of relayCalls.entries()) {

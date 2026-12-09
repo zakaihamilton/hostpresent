@@ -1,3 +1,4 @@
+import { createMockStream } from "@/test/helpers";
 import {
   needsOutboundAudioMix,
   OutboundAudioMixer,
@@ -21,10 +22,7 @@ function mockStream({
       enabled: audioEnabled,
     });
   }
-  return {
-    getVideoTracks: () => tracks.filter((track) => track.kind === "video"),
-    getAudioTracks: () => tracks.filter((track) => track.kind === "audio"),
-  };
+  return createMockStream(tracks);
 }
 
 describe("needsOutboundAudioMix", () => {

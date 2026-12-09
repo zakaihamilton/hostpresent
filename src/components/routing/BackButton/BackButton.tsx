@@ -1,6 +1,6 @@
 import { ArrowLeft } from "@/components/ui/Icons";
+import styles from "@/components/ui/SquareIconButton.module.css";
 import { Tooltip } from "@/components/ui/Tooltip";
-import styles from "./BackButton.module.css";
 
 export function BackButton({
   label = "Back",
@@ -15,7 +15,7 @@ export function BackButton({
     <Tooltip text={label} placement="bottom">
       <button
         type="button"
-        className={`${styles.button} ${className}`.trim()}
+        className={`${styles.button} ${styles.backButton} ${className}`.trim()}
         onClick={onClick}
         aria-label={label}
       >
