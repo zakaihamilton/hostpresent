@@ -70,7 +70,7 @@
     "license-checker": "^25.0.1",
     "markdownlint-cli2": "^0.23.2",
     "peerovo": "github:zakaihamilton/peerovo#ba63510bf4bad3f968c6d7464db11c7faf7475df",
-    "repnix": "^1.2.0",
+    "repnix": "^1.3.0",
     "stylelint": "^17.11.1",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^5.9.3"
